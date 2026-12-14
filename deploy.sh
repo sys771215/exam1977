@@ -2,7 +2,7 @@
 # SG에듀플러스컨설팅 홈페이지 → GitHub Pages 배포 (리포지토리가 이미 존재할 때 실행)
 # 사용: sh work/sg-eduplus/deploy.sh
 set -e
-REPO="sys771215/sg-eduplus-consulting"
+REPO="sys771215/exam1977"
 cd "$(dirname "$0")"
 
 if [ ! -d .git ]; then
