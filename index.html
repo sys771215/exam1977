@@ -716,6 +716,17 @@ section[id]{scroll-margin-top:80px;}
 .form-actions{grid-column:1 / -1;display:flex;flex-direction:column;gap:12px;margin-top:6px;}
 .form-note{font-size:11px;color:var(--muted-2);text-align:center;letter-spacing:.02em;}
 
+/* 실제 전송 상태 (FormSubmit 연동) */
+.form-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none;}
+#submitBtn[disabled]{opacity:.75;cursor:progress;}
+#submitBtn[disabled] svg{display:none;}
+.form-error{display:none;border:1px solid #E2B6AE;background:#FCF2F0;border-radius:2px;padding:13px 15px;text-align:left;}
+.form-error.on{display:block;}
+.form-error p{font-size:12.2px;line-height:1.7;color:#8B3B2D;}
+.form-error b{color:#7A2E21;font-weight:600;}
+.form-error .contact{margin-top:7px;font-size:12.4px;color:#7A2E21;}
+.form-error .contact a{font-weight:600;color:#7A2E21;border-bottom:1px solid rgba(122,46,33,.45);padding-bottom:1px;}
+
 .form-success{display:none;text-align:center;padding:14px 0 4px;}
 .form-success.on{display:block;animation:panelIn .5s var(--ease) both;}
 .success-mark{width:58px;height:58px;margin:0 auto 20px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-dark);}
@@ -2423,24 +2434,16 @@ section[id]{scroll-margin-top:80px;}
 
       <div class="form-card reveal" data-d="1">
         <!--
-          ─────────────────────────────────────────────────────────────
-          [폼 연동 안내] 현재 이 신청서는 페이지 안에서 접수 완료 화면만 보여주는
-          '데모' 상태입니다. 실제 접수를 받으려면 아래 중 하나로 연결해 주세요.
-
-          1) Tally (무료, 가장 간단)
-             tally.so 에서 폼을 만들고 <form> 블록을 Embed 코드로 교체
-          2) Google Forms
-             <form action="https://docs.google.com/forms/d/e/폼ID/formResponse" method="POST">
-             로 바꾸고 각 input name 을 entry.번호 로 수정
-          3) 아임웹(imweb)·식스샵 등 홈빌더의 폼 위젯으로 이 블록 대체
-          4) Formspree
-             <form action="https://formspree.io/f/내ID" method="POST">
-
-          ※ 실제 전송을 붙일 때는 script 의 e.preventDefault() 부분을 지우고,
-            접수 완료 화면의 데모 안내문(success-note)을 삭제해 주세요.
-          ─────────────────────────────────────────────────────────────
+          ─────────────────────────────────────────────────────────
+          [폼 연동] FormSubmit.co AJAX 로 실제 접수됩니다.
+          · 수신 계정: sys771215771215@gmail.com
+          · 보내는 항목: 학생 이름 · 학부모 연락처 · 상담 대상 · 현재 학년 · 고민 내용
+          · 메일 양식 _template=table · 제목 _subject · reCAPTCHA 미사용(_captcha=false, AJAX 전용)
+          · 전송 실패 시 화면에 전화·메일 안내 표시 (script 하단 postForm 참고)
+          ─────────────────────────────────────────────────────────
         -->
         <form id="consultForm" novalidate>
+          <input type="text" name="_honey" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3>상담 신청서</h3>
           <p class="form-sub">* 표시는 필수 입력 항목입니다. 학년도 기준은 <b>2028학년도 입시 = 현재 고2</b>, 2027학년도 입시 = 현재 고3입니다.</p>
 
@@ -2493,7 +2496,11 @@ section[id]{scroll-margin-top:80px;}
 
             <div class="form-actions">
               <button class="btn btn--gold btn--block" type="submit" id="submitBtn">상담 신청서 제출하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <p class="form-note">제출 후 화면에 접수 완료 안내가 표시됩니다.</p>
+              <p class="form-note">제출하면 바로 담당자에게 전달되며, 화면에 접수 완료 안내가 표시됩니다.</p>
+              <div class="form-error" id="formError" role="alert" aria-live="assertive">
+                <p><b>접수가 완료되지 않았습니다.</b> 네트워크 상태를 확인한 뒤 잠시 후 다시 시도해 주세요.</p>
+                <p class="contact">계속되지 않으면 전화 <a href="tel:01033257749">010-3325-7749</a> 또는 메일 <a href="mailto:lovefloweres@daum.net">lovefloweres@daum.net</a> 로 연락 주세요.</p>
+              </div>
             </div>
           </div>
         </form>
@@ -2508,8 +2515,7 @@ section[id]{scroll-margin-top:80px;}
             <div class="receipt-row"><dt>대상</dt><dd id="rTarget">-</dd></div>
             <div class="receipt-row"><dt>학년</dt><dd id="rGrade">-</dd></div>
           </dl>
-          <!-- [삭제] 실제 폼 연동 후에는 아래 데모 안내문을 지워 주세요. -->
-          <p class="form-note" id="success-note" style="margin-top:18px">※ 현재는 미리보기(데모) 상태로, 실제 접수 전송은 폼 연동 후 이루어집니다.</p>
+          <p class="form-note" id="success-note" style="margin-top:18px">접수 내용은 담당자 메일로 전송되었습니다.</p>
           <button class="again" type="button" id="againBtn">다른 학생 신청서 작성</button>
         </div>
       </div>
@@ -2737,6 +2743,46 @@ section[id]{scroll-margin-top:80px;}
   var success = document.getElementById("formSuccess");
   var againBtn = document.getElementById("againBtn");
   var phone = document.getElementById("parentPhone");
+  var submitBtn = document.getElementById("submitBtn");
+  var errorBox = document.getElementById("formError");
+  var submitLabel = submitBtn ? submitBtn.innerHTML : "";
+
+  /* ---------- 실제 접수 전송 (FormSubmit.co AJAX) ---------- */
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sys771215771215@gmail.com";
+  var sending = false;
+
+  function setSending(on) {
+    sending = on;
+    if (!submitBtn) return;
+    submitBtn.disabled = on;
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    if (on) { submitBtn.textContent = "접수 중…"; }
+    else { submitBtn.innerHTML = submitLabel; }
+  }
+
+  function postForm(payload) {
+    var ctrl = window.AbortController ? new window.AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 20000) : null;
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(FORM_ENDPOINT, opts).then(function (res) {
+      if (timer) window.clearTimeout(timer);
+      return res.text().then(function (text) {
+        var data = {};
+        try { data = JSON.parse(text); } catch (err) { data = {}; }
+        var done = res.ok && (data.success === true || data.success === "true");
+        if (!done) { throw new Error("submit_failed " + res.status); }
+        return data;
+      });
+    }).catch(function (err) {
+      if (timer) window.clearTimeout(timer);
+      throw err;
+    });
+  }
 
   phone.addEventListener("input", function () {
     var d = phone.value.replace(/\D/g, "").slice(0, 11), out = d;
@@ -2756,6 +2802,7 @@ section[id]{scroll-margin-top:80px;}
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sending) return;
     var name = document.getElementById("studentName");
     var target = document.getElementById("target");
     var grade = document.getElementById("grade");
@@ -2773,21 +2820,51 @@ section[id]{scroll-margin-top:80px;}
     });
     if (bad.length) { bad[0].focus(); return; }
 
-    /* 실제 전송을 붙일 자리 (아래 주석 참고) */
-    document.getElementById("rStudent").textContent = name.value.trim();
-    document.getElementById("rPhone").textContent = phone.value.trim();
-    document.getElementById("rTarget").textContent = target.options[target.selectedIndex].text;
-    document.getElementById("rGrade").textContent = grade.options[grade.selectedIndex].text;
+    var targetText = target.options[target.selectedIndex].text;
+    var gradeText = grade.options[grade.selectedIndex].text;
+
+    errorBox.classList.remove("on");
+    setSending(true);
+
+    postForm({
+      _subject: "[SG에듀플러스] 상담 신청 · " + name.value.trim() + " (" + gradeText + " / " + targetText + ")",
+      _template: "table",
+      _captcha: "false",
+      "학생 이름": name.value.trim(),
+      "학부모 연락처": phone.value.trim(),
+      "상담 대상": targetText,
+      "현재 학년": gradeText,
+      "고민 내용": concern.value.trim() || "(입력 없음)",
+      "접수 경로": location.href,
+      "접수 시각": new Date().toLocaleString("ko-KR")
+    }).then(function () {
+      setSending(false);
+      showSuccess(name.value.trim(), phone.value.trim(), targetText, gradeText);
+    }).catch(function () {
+      setSending(false);
+      errorBox.classList.add("on");
+      errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (submitBtn) submitBtn.focus({ preventScroll: true });
+    });
+  });
+
+  function showSuccess(studentName, studentPhone, targetText, gradeText) {
+    document.getElementById("rStudent").textContent = studentName;
+    document.getElementById("rPhone").textContent = studentPhone;
+    document.getElementById("rTarget").textContent = targetText;
+    document.getElementById("rGrade").textContent = gradeText;
 
     form.style.display = "none";
     success.classList.add("on");
     success.setAttribute("tabindex", "-1");
     success.focus({ preventScroll: true });
     success.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
+  }
 
   againBtn.addEventListener("click", function () {
     form.reset();
+    errorBox.classList.remove("on");
+    setSending(false);
     worries.forEach(function (w) { w.checked = false; });
     autoText = "";
     [document.getElementById("studentName"), phone, document.getElementById("target"), document.getElementById("grade")].forEach(function (el) {
