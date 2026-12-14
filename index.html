@@ -123,6 +123,9 @@ section[id]{scroll-margin-top:80px;}
 .btn--outline:hover{border-color:var(--navy-900);}
 .btn--ghost{border-color:rgba(255,255,255,.25);color:#fff;}
 .btn--ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);}
+.btn--kakao{border-color:rgba(197,155,95,.5);color:var(--gold-light);background:rgba(197,155,95,.07);}
+.btn--kakao:hover{border-color:var(--gold-light);background:rgba(197,155,95,.15);color:#fff;}
+.btn--kakao svg{width:17px;height:17px;}
 .btn--block{width:100%;}
 .link-arrow{
   display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
@@ -685,6 +688,12 @@ section[id]{scroll-margin-top:80px;}
 .apply-contact .lbl{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.35);}
 .apply-contact a{display:inline-block;margin-top:10px;font-family:var(--serif);font-size:23px;color:#fff;letter-spacing:.01em;}
 .apply-contact .hours{margin-top:8px;font-size:12px;color:rgba(255,255,255,.45);line-height:1.7;}
+.apply-contact .apply-kakao{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:10px 16px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--gold-light);border:1px solid rgba(197,155,95,.45);border-radius:2px;transition:border-color .3s,background .3s,color .3s;}
+.apply-contact .apply-kakao:hover{border-color:var(--gold-light);background:rgba(197,155,95,.1);color:#fff;}
+.apply-contact .apply-kakao svg{width:16px;height:16px;}
+.footer-kakao{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:12.5px;font-weight:600;color:var(--gold-light);border-bottom:1px solid rgba(197,155,95,.45);padding-bottom:3px;transition:color .25s,border-color .25s;}
+.footer-kakao:hover{color:#fff;border-color:var(--gold-light);}
+.footer-kakao svg{width:15px;height:15px;}
 
 .form-card{background:var(--white);padding:clamp(26px,3.4vw,44px);color:var(--ink);}
 .form-card h3{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--navy-900);}
@@ -1095,6 +1104,7 @@ section[id]{scroll-margin-top:80px;}
         </p>
         <div class="hero-actions">
           <a class="btn btn--gold" href="#apply">1:1 상담 신청 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--kakao" href="https://open.kakao.com/o/s0G9Nv1i" target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담 <svg aria-hidden="true"><use href="#i-chat"/></svg></a>
           <a class="btn btn--ghost" href="#check">내 아이 고민 체크</a>
         </div>
         <div class="hero-foot">
@@ -2428,6 +2438,7 @@ section[id]{scroll-margin-top:80px;}
           <!-- 대표 전화번호 -->
           <a href="tel:01033257749" data-tel>010-3325-7749</a>
           <p class="hours">평일 10:00 – 19:00<br>토요일 예약 상담 · 일요일 휴무</p>
+          <a class="apply-kakao" href="https://open.kakao.com/o/s0G9Nv1i" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담</a>
         </div>
       </div>
 
@@ -2539,6 +2550,7 @@ section[id]{scroll-margin-top:80px;}
           </span>
         </div>
         <p class="footer-tagline">수시 · 정시 · 특목고, 학생 한 명의 기록에서 합격의 경로를 찾습니다.</p>
+        <a class="footer-kakao" href="https://open.kakao.com/o/s0G9Nv1i" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 상담</a>
         <nav class="footer-links" aria-label="바로가기">
           <a href="#exam2028">2028개편</a><a href="#check">고민체크</a><a href="#cases">합격실적</a><a href="#consultants">컨설턴트</a>
           <a href="#programs">프로그램</a><a href="#process">진행절차</a><a href="#faq">FAQ</a><a href="#apply">상담 신청</a>
