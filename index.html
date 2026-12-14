@@ -2435,14 +2435,19 @@ section[id]{scroll-margin-top:80px;}
       <div class="form-card reveal" data-d="1">
         <!--
           ─────────────────────────────────────────────────────────
-          [폼 연동] FormSubmit.co AJAX 로 실제 접수됩니다.
-          · 수신 계정: sys771215771215@gmail.com
-          · 보내는 항목: 학생 이름 · 학부모 연락처 · 상담 대상 · 현재 학년 · 고민 내용
-          · 메일 양식 _template=table · 제목 _subject · reCAPTCHA 미사용(_captcha=false, AJAX 전용)
-          · 전송 실패 시 화면에 전화·메일 안내 표시 (script 하단 postForm 참고)
+          [폼 연동] FormSubmit.co 표준 폼 POST 로 실제 접수됩니다.
+          · 수신 계정: sys771215771215@gmail.com (활성화 완료)
+          · 보내는 항목: 학생 이름 · 학부모 연락처 · 상담 대상 · 현재 학년 · 고민 내용 · 개인정보 동의
+          · _subject 제목 · _template=table · _captcha=false · _next 로 복귀 후 완료 화면 표시
+          · 오프라인 등 전송이 어려울 때는 화면에 전화·메일 안내 표시
           ─────────────────────────────────────────────────────────
         -->
-        <form id="consultForm" novalidate>
+        <form id="consultForm" action="https://formsubmit.co/sys771215771215@gmail.com" method="POST" novalidate>
+          <!-- FormSubmit 메타 필드 -->
+          <input type="hidden" name="_subject" id="fsSubject" value="[SG에듀플러스] 상담 신청">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://sys771215.github.io/exam1977/?sent=1">
           <input type="text" name="_honey" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3>상담 신청서</h3>
           <p class="form-sub">* 표시는 필수 입력 항목입니다. 학년도 기준은 <b>2028학년도 입시 = 현재 고2</b>, 2027학년도 입시 = 현재 고3입니다.</p>
@@ -2450,15 +2455,15 @@ section[id]{scroll-margin-top:80px;}
           <div class="form-grid">
             <div class="field">
               <label for="studentName">학생 이름 <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="studentName" name="studentName" placeholder="예) 김민수" autocomplete="off" required>
+              <input type="text" id="studentName" name="학생 이름" placeholder="예) 김민수" autocomplete="off" required>
             </div>
             <div class="field">
               <label for="parentPhone">학부모 연락처 <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="parentPhone" name="parentPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" required>
+              <input type="tel" id="parentPhone" name="학부모 연락처" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" required>
             </div>
             <div class="field">
               <label for="target">상담 대상 <span class="req" aria-hidden="true">*</span></label>
-              <select id="target" name="target" required>
+              <select id="target" name="상담 대상" required>
                 <option value="" selected disabled>선택해 주세요</option>
                 <option value="수시">수시 (학생부종합·교과·세특·면접)</option>
                 <option value="정시">정시 (수능 배치·모의고사 전략)</option>
@@ -2469,7 +2474,7 @@ section[id]{scroll-margin-top:80px;}
             </div>
             <div class="field">
               <label for="grade">현재 학년 <span class="req" aria-hidden="true">*</span></label>
-              <select id="grade" name="grade" required>
+              <select id="grade" name="현재 학년" required>
                 <option value="" selected disabled>선택해 주세요</option>
                 <option value="초6">초등학교 6학년</option>
                 <option value="중1">중학교 1학년</option>
@@ -2483,11 +2488,11 @@ section[id]{scroll-margin-top:80px;}
             </div>
             <div class="field full">
               <label for="concern">고민 내용 <span style="letter-spacing:0;text-transform:none;color:var(--muted-2)">(선택)</span></label>
-              <textarea id="concern" name="concern" placeholder="예) 고2 이과인데 내신 3등급대입니다. 수시로 갈 수 있는지, 정시로 돌려야 하는지 판단이 안 됩니다."></textarea>
+              <textarea id="concern" name="고민 내용" placeholder="예) 고2 이과인데 내신 3등급대입니다. 수시로 갈 수 있는지, 정시로 돌려야 하는지 판단이 안 됩니다."></textarea>
             </div>
 
             <div class="consent">
-              <input type="checkbox" id="agree" name="agree" required>
+              <input type="checkbox" id="agree" name="개인정보 수집·이용 동의" value="동의함" required>
               <label for="agree">
                 <b>[필수]</b> 상담 진행을 위한 개인정보(학생 이름, 학부모 연락처) 수집 및 이용에 동의합니다.
                 입력한 정보는 상담 목적으로만 사용되며, 상담 종료 후 파기됩니다.
@@ -2747,9 +2752,9 @@ section[id]{scroll-margin-top:80px;}
   var errorBox = document.getElementById("formError");
   var submitLabel = submitBtn ? submitBtn.innerHTML : "";
 
-  /* ---------- 실제 접수 전송 (FormSubmit.co AJAX) ---------- */
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sys771215771215@gmail.com";
+  /* ---------- 실제 접수 전송 (FormSubmit 표준 폼 POST) ---------- */
   var sending = false;
+  var RECEIPT_KEY = "sgEduPlusApply";
 
   function setSending(on) {
     sending = on;
@@ -2760,29 +2765,6 @@ section[id]{scroll-margin-top:80px;}
     else { submitBtn.innerHTML = submitLabel; }
   }
 
-  function postForm(payload) {
-    var ctrl = window.AbortController ? new window.AbortController() : null;
-    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 20000) : null;
-    var opts = {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload)
-    };
-    if (ctrl) opts.signal = ctrl.signal;
-    return fetch(FORM_ENDPOINT, opts).then(function (res) {
-      if (timer) window.clearTimeout(timer);
-      return res.text().then(function (text) {
-        var data = {};
-        try { data = JSON.parse(text); } catch (err) { data = {}; }
-        var done = res.ok && (data.success === true || data.success === "true");
-        if (!done) { throw new Error("submit_failed " + res.status); }
-        return data;
-      });
-    }).catch(function (err) {
-      if (timer) window.clearTimeout(timer);
-      throw err;
-    });
-  }
 
   phone.addEventListener("input", function () {
     var d = phone.value.replace(/\D/g, "").slice(0, 11), out = d;
@@ -2801,8 +2783,7 @@ section[id]{scroll-margin-top:80px;}
   function wrapOf(el) { return el.closest(".field") || el.parentNode; }
 
   form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (sending) return;
+    if (sending) { e.preventDefault(); return; }
     var name = document.getElementById("studentName");
     var target = document.getElementById("target");
     var grade = document.getElementById("grade");
@@ -2818,34 +2799,30 @@ section[id]{scroll-margin-top:80px;}
       var w = wrapOf(el);
       w.classList.toggle("invalid", bad.indexOf(el) > -1);
     });
-    if (bad.length) { bad[0].focus(); return; }
+    if (bad.length) { e.preventDefault(); bad[0].focus(); return; }
 
     var targetText = target.options[target.selectedIndex].text;
     var gradeText = grade.options[grade.selectedIndex].text;
 
-    errorBox.classList.remove("on");
-    setSending(true);
-
-    postForm({
-      _subject: "[SG에듀플러스] 상담 신청 · " + name.value.trim() + " (" + gradeText + " / " + targetText + ")",
-      _template: "table",
-      _captcha: "false",
-      "학생 이름": name.value.trim(),
-      "학부모 연락처": phone.value.trim(),
-      "상담 대상": targetText,
-      "현재 학년": gradeText,
-      "고민 내용": concern.value.trim() || "(입력 없음)",
-      "접수 경로": location.href,
-      "접수 시각": new Date().toLocaleString("ko-KR")
-    }).then(function () {
-      setSending(false);
-      showSuccess(name.value.trim(), phone.value.trim(), targetText, gradeText);
-    }).catch(function () {
-      setSending(false);
+    /* 오프라인·무응답 대비 */
+    if (navigator.onLine === false) {
+      e.preventDefault();
       errorBox.classList.add("on");
       errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (submitBtn) submitBtn.focus({ preventScroll: true });
-    });
+      return;
+    }
+
+    errorBox.classList.remove("on");
+    var subject = document.getElementById("fsSubject");
+    if (subject) { subject.value = "[SG에듀플러스] 상담 신청 · " + name.value.trim() + " (" + gradeText + " / " + targetText + ")"; }
+    try {
+      window.sessionStorage.setItem(RECEIPT_KEY, JSON.stringify({
+        n: name.value.trim(), p: phone.value.trim(), t: targetText, g: gradeText
+      }));
+    } catch (err) { /* 저장 불가 시 접수 완료 화면에 값이 비어 보일 수 있음 */ }
+
+    setSending(true);
+    /* e.preventDefault()를 부르지 않으므로 브라우저가 FormSubmit으로 폼을 전송합니다. */
   });
 
   function showSuccess(studentName, studentPhone, targetText, gradeText) {
@@ -2865,6 +2842,7 @@ section[id]{scroll-margin-top:80px;}
     form.reset();
     errorBox.classList.remove("on");
     setSending(false);
+    try { window.sessionStorage.removeItem(RECEIPT_KEY); } catch (err) {}
     worries.forEach(function (w) { w.checked = false; });
     autoText = "";
     [document.getElementById("studentName"), phone, document.getElementById("target"), document.getElementById("grade")].forEach(function (el) {
@@ -2875,6 +2853,18 @@ section[id]{scroll-margin-top:80px;}
     form.style.display = "";
     document.getElementById("studentName").focus();
   });
+
+  /* ---------- 접수 후 돌아왔을 때 완료 화면 ---------- */
+  (function showReturned() {
+    if (location.search.indexOf("sent=1") === -1) return;
+    var data = null;
+    try { data = JSON.parse(window.sessionStorage.getItem(RECEIPT_KEY) || "null"); } catch (err) { data = null; }
+    try { window.sessionStorage.removeItem(RECEIPT_KEY); } catch (err) {}
+    if (data) showSuccess(data.n, data.p, data.t, data.g);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", location.pathname + "#apply");
+    }
+  })();
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
