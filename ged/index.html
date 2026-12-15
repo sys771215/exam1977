@@ -1510,6 +1510,11 @@ section[id]{scroll-margin-top:80px;}
 .cost-steps b{color:#fff;font-weight:600;}
 .cost-note{margin-top:12px;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.62);}
 
+/* ---------- 검정고시 환산 사례표 (구간 4열) ---------- */
+.matrix--conv{min-width:760px;}
+.matrix--conv thead th{white-space:nowrap;}
+@media (max-width:720px){.matrix--conv{min-width:0;}}
+
 </style>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 <!-- 구조화 데이터: 검정고시 전문 기관 -->
@@ -1919,7 +1924,7 @@ section[id]{scroll-margin-top:80px;}
         <div class="conv-input">
           <span class="ci-label">검정고시 성적표</span>
           <b>전 과목 평균 95점</b>
-          <span class="ci-sub">99~95점 구간 · 과목별 절대평가</span>
+          <span class="ci-sub">95.00~97.99점 구간 · 과목별 절대평가</span>
         </div>
         <div class="conv-fan" aria-hidden="true">
           <svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M500 0v12M167 12h666M167 12v28M500 12v28M833 12v28" fill="none" stroke="#C9A66B" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>
@@ -1928,8 +1933,8 @@ section[id]{scroll-margin-top:80px;}
           <article class="conv-card">
             <span class="uni">인천대</span>
             <span class="how">전 과목 평균 → 비교내신 등급</span>
-            <b class="val">2.50<span>등급</span></b>
-            <p class="read">100점도 2.18등급 — 만점을 받아도 1등급이 아닙니다.</p>
+            <b class="val">2.84<span>등급</span></b>
+            <p class="read">100점은 2.18등급 — 만점을 받아도 1등급이 아닙니다.</p>
           </article>
           <article class="conv-card">
             <span class="uni">제주대</span>
@@ -1941,7 +1946,7 @@ section[id]{scroll-margin-top:80px;}
             <span class="uni">강원대</span>
             <span class="how">국·영·수·사·과·한국사 → 교과 반영점수 (500점)</span>
             <b class="val">468<span>점</span></b>
-            <p class="read">고교 2등급이 481점 — 만점을 받아도 2~3등급 사이에 놓입니다.</p>
+            <p class="read">고교 5등급제 2등급은 470점 — 만점 472점도 2등급 부근입니다.</p>
           </article>
         </div>
         <figcaption class="conv-note">※ 대학이 공개한 2028학년도 시행계획의 환산 사례입니다. 전형별·모집단위별로 반영 교과와 배점이 달라, 최종 적용은 2028학년도 수시 모집요강으로 확인해야 합니다.</figcaption>
@@ -1974,15 +1979,16 @@ section[id]{scroll-margin-top:80px;}
           </div>
         </div>
         <div class="matrix-wrap">
-          <table class="matrix">
+          <table class="matrix matrix--conv">
             <caption class="visually-hidden">2028학년도 대학별 검정고시 성적 환산 사례</caption>
             <thead>
               <tr>
                 <th scope="col">대학 (2028 시행계획)</th>
                 <th scope="col">산출 방식</th>
                 <th scope="col">100점</th>
-                <th scope="col">99~95점</th>
-                <th scope="col">94~90점</th>
+                <th scope="col">98~99.99점</th>
+                <th scope="col">95~97.99점</th>
+                <th scope="col">90~94.99점</th>
                 <th scope="col">읽는 법</th>
               </tr>
             </thead>
@@ -1991,38 +1997,41 @@ section[id]{scroll-margin-top:80px;}
                 <th scope="row">인천대</th>
                 <td data-label="방식">전 과목 평균 → 비교내신 등급</td>
                 <td data-label="100점"><strong>2.18등급</strong></td>
-                <td data-label="99~95">2.50등급</td>
-                <td data-label="94~90">2.84등급</td>
-                <td data-label="해석">100점도 1등급이 아닙니다. 98점대로 내려가면 0.32등급을 잃습니다.</td>
+                <td data-label="98~99">2.50등급</td>
+                <td data-label="95~97">2.84등급</td>
+                <td data-label="90~94">3.18등급</td>
+                <td data-label="해석">100점도 1등급이 아닙니다. 98점대로 내려가면 0.32등급, 95점대로 내려가면 0.34등급을 더 잃습니다.</td>
               </tr>
               <tr>
                 <th scope="row">제주대</th>
                 <td data-label="방식">과목 성적 구간 → 환산점수 (1,000점)</td>
                 <td data-label="100점"><strong>960점</strong></td>
-                <td data-label="99~95">940점</td>
-                <td data-label="94~90">920점</td>
-                <td data-label="해석">한 구간마다 20점. 2027학년도 만점(970점)보다 기준이 10점 낮아졌습니다.</td>
+                <td data-label="98~99">940점</td>
+                <td data-label="95~97">940점</td>
+                <td data-label="90~94">920점</td>
+                <td data-label="해석">99~95점이 한 구간(940점). 한 구간마다 20점이며, 2027학년도 만점(970점)보다 기준이 10점 낮아졌습니다.</td>
               </tr>
               <tr>
                 <th scope="row">강원대</th>
                 <td data-label="방식">국·영·수·사·과·한국사 → 교과 반영점수 (500점)</td>
                 <td data-label="100점"><strong>472점</strong></td>
-                <td data-label="99~95">468점</td>
-                <td data-label="94~90">460점</td>
-                <td data-label="해석">고교 2등급이 481점. 만점을 받아도 2~3등급 사이에 놓입니다.</td>
+                <td data-label="98~99">468점</td>
+                <td data-label="95~97">468점</td>
+                <td data-label="90~94">460점</td>
+                <td data-label="해석">고교 5등급제 2등급은 470점. 만점을 받아도 2등급 부근에 놓입니다.</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="matrix-note">※ 각 대학 2028 시행계획의 환산표 요약. 전형·모집단위별 반영 교과가 달라 최종 적용은 모집요강으로 확인합니다.</p>
+        <p class="matrix-note">※ 각 대학 2028 시행계획의 환산표 요약. 제주대·강원대는 구간이 넓어 98~99점과 95~97점이 같은 점수입니다. 전형·모집단위별 반영 교과가 달라 최종 적용은 모집요강으로 확인합니다.</p>
       </div>
 
       <div class="ged-2col">
         <div class="ged-callout reveal">
           <h4>100점과 98점 사이에서 등급이 갈립니다</h4>
-          <p>환산표는 <b>100 / 99~95 / 94~90</b> 구간으로 끊깁니다. 구간을 넘으면 한 단계 내려갑니다.</p>
+          <p>인천대 환산표는 <b>100 / 98~99.99 / 95~97.99 / 90~94.99</b> 구간으로 끊깁니다. 구간을 넘으면 한 단계 내려갑니다.</p>
           <ul>
-            <li>98~99점과 100점: 인천대 2.50 vs 2.18등급</li>
+            <li>98~99.99점과 100점: 인천대 2.50 vs 2.18등급</li>
             <li>제주대는 5점 차이가 20점 차이</li>
             <li>한 과목만 낮아도 그 자리에서 손실</li>
           </ul>
@@ -2216,7 +2225,7 @@ section[id]{scroll-margin-top:80px;}
                 <tbody>
                   <tr><th scope="row">연세대</th><td data-label="전형방법">논술 100%</td><td data-label="수능최저">3과목 합 6 (국·수 포함) + 영어 3 + 한국사 4</td><td data-label="검정고시">2028부터 최저 신설 — 수능 병행 필수</td></tr>
                   <tr><th scope="row">고려대</th><td data-label="전형방법">논술 100%</td><td data-label="수능최저">4개 영역 합 8 + 한국사 4</td><td data-label="검정고시">교과점수 환산 없이 논술만 반영</td></tr>
-                  <tr><th scope="row">성균관대</th><td data-label="전형방법">논술 100% (수리형·언어형)</td><td data-label="수능최저">3개 등급 합 5</td><td data-label="검정고시">수리형은 수학 실력이 관건</td></tr>
+                  <tr><th scope="row">성균관대</th><td data-label="전형방법">논술 100% (수리형·언어형)</td><td data-label="수능최저">3개 영역 합 6 / 5 (모집단위별)</td><td data-label="검정고시">수리형은 수학 실력이 관건</td></tr>
                   <tr><th scope="row">경희대</th><td data-label="전형방법">논술 100%</td><td data-label="수능최저">2개 영역 합 5 + 한국사 5</td><td data-label="검정고시">최저 난도가 상대적으로 낮은 편</td></tr>
                   <tr><th scope="row">서울시립대</th><td data-label="전형방법">논술 100% (2027 논술 80 + 교과 20)</td><td data-label="수능최저">3개 영역 합 7 + 한국사 4</td><td data-label="검정고시">교과 반영 폐지 — 내신 부담 없음</td></tr>
                   <tr><th scope="row">한국외대</th><td data-label="전형방법">논술 100%</td><td data-label="수능최저">2개 영역 합 5</td><td data-label="검정고시">인문·어문 지원 시 모집인원 큼</td></tr>
