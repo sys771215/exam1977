@@ -1087,6 +1087,86 @@ section[id]{scroll-margin-top:80px;}
   .header-row{gap:10px;}
   .tab-btn{font-size:15px;}
 }
+
+/* ============================================================
+   2026-12 · 그래프·도해 추가 & 글 호흡 정리
+   ============================================================ */
+
+/* ---------- (A) 등급 비율 100명 비교 ---------- */
+.gf{margin:clamp(30px,3.4vw,44px) 0 0;border:1px solid var(--line-2);background:var(--white);padding:clamp(18px,2.2vw,30px) clamp(18px,2.4vw,32px) clamp(16px,2vw,24px);}
+.gf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;}
+.gf-head h4{font-family:var(--serif);font-size:clamp(17px,1.75vw,20.5px);font-weight:600;letter-spacing:-.015em;color:var(--navy-900);}
+.gf-head p{margin-top:8px;font-size:14px;line-height:1.8;color:var(--muted);max-width:52ch;}
+.gf-legend{display:grid;gap:7px;flex:none;padding-top:2px;}
+.gf-legend .lg{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-2);}
+.gf-legend .lg i{display:block;width:26px;height:9px;flex:none;}
+.gf-legend .lg--9 i{background:linear-gradient(90deg,var(--navy-700),var(--navy-900));}
+.gf-legend .lg--5 i{background:linear-gradient(90deg,var(--gold),var(--gold-dark));}
+.gf-body{margin-top:20px;border-top:1px solid var(--line-2);}
+.gf-group{display:grid;grid-template-columns:126px minmax(0,1fr);gap:4px 22px;padding:15px 0;border-bottom:1px solid var(--line);}
+.gf-group:last-child{border-bottom:0;padding-bottom:4px;}
+.gf-gname{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding-top:3px;}
+.gf-gname b{font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--navy-900);letter-spacing:-.01em;line-height:1.4;}
+.gf-x{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--gold-dark);border:1px solid rgba(197,155,95,.5);background:rgba(197,155,95,.08);padding:2px 7px;line-height:1.5;}
+.gf-lines{display:grid;gap:9px;}
+.gf-line{display:grid;grid-template-columns:42px minmax(0,1fr) 52px;gap:10px;align-items:center;}
+.gf-tag{font-size:12.5px;letter-spacing:.03em;color:var(--muted-2);white-space:nowrap;}
+.gf-track{position:relative;display:block;height:15px;background-color:var(--paper-3);background-image:repeating-linear-gradient(90deg,rgba(15,23,42,.1) 0 1px,transparent 1px 25%);}
+.gf-bar{display:block;height:100%;}
+.gf-bar--9{background:linear-gradient(90deg,var(--navy-700),var(--navy-900));}
+.gf-bar--5{background:linear-gradient(90deg,var(--gold),var(--gold-dark));}
+.gf-num{font-family:var(--serif);font-size:14.5px;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--navy-900);text-align:right;}
+.gf-note{margin:14px 0 0;font-size:13.5px;line-height:1.8;color:var(--muted-2);}
+
+/* ---------- (B) 전략 4단계 로드맵 ---------- */
+.strat{margin-top:clamp(30px,3.6vw,46px);}
+.strat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 26px;flex-wrap:wrap;padding-top:clamp(18px,2vw,24px);border-top:1px solid var(--line-2);}
+.strat-head h3{font-family:var(--serif);font-size:clamp(18px,1.9vw,22px);font-weight:600;letter-spacing:-.015em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--navy-900);}
+.strat-head h3 span{font-family:var(--sans);font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);font-weight:500;}
+.strat-head p{font-size:14px;line-height:1.7;color:var(--muted);max-width:48ch;}
+.strat-grid{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line-2);background:var(--white);}
+.strat-step{position:relative;padding:clamp(16px,1.8vw,22px);border-left:1px solid var(--line-2);}
+.strat-step:first-child{border-left:0;}
+.strat-step .s-ic{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line-2);color:var(--gold-dark);margin-bottom:13px;}
+.strat-step .s-ic svg{width:17px;height:17px;}
+.strat-step .s-num{position:absolute;right:clamp(14px,1.6vw,20px);top:clamp(16px,1.8vw,22px);font-family:var(--serif);font-size:13px;letter-spacing:.08em;color:var(--muted-2);}
+.strat-step h4{font-family:var(--serif);font-size:16.5px;font-weight:600;color:var(--navy-900);letter-spacing:-.01em;}
+.strat-step p{margin-top:7px;font-size:14px;line-height:1.8;color:var(--muted);}
+.strat-step p b{color:var(--navy-900);font-weight:600;}
+.strat-step:not(:last-child)::after{content:"";position:absolute;right:-5px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg);z-index:2;}
+
+/* ---------- (C) 브리지 (이미지 + 한 줄) ---------- */
+.bridge{background:var(--navy-950);color:#fff;padding:clamp(38px,4.6vw,66px) 0;}
+.bridge-inner{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(22px,4vw,52px);align-items:center;}
+.bridge-text .kicker{color:var(--gold-light);}
+.bridge-quote{margin-top:14px;font-family:var(--serif);font-size:clamp(20px,2.3vw,29px);font-weight:600;line-height:1.52;letter-spacing:-.02em;color:#fff;}
+.bridge-quote em{font-style:normal;color:var(--gold-light);}
+.bridge-sub{margin-top:15px;font-size:15px;line-height:1.88;color:rgba(255,255,255,.82);max-width:44ch;}
+.bridge .link-arrow{margin-top:20px;color:var(--gold-light);border-bottom-color:rgba(197,155,95,.55);}
+.bridge-fig{margin:0;position:relative;border:1px solid rgba(197,155,95,.3);}
+.bridge-fig img{display:block;width:100%;height:auto;}
+.bridge-fig::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.14);pointer-events:none;}
+.bridge--rev .bridge-fig{order:-1;}
+
+@media (max-width:900px){
+  .gf-group{grid-template-columns:1fr;gap:10px;}
+  .gf-gname{flex-direction:row;align-items:center;gap:10px;padding-top:0;}
+  .gf-legend{grid-auto-flow:column;gap:16px;}
+  .strat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .strat-step:nth-child(3){border-left:0;}
+  .strat-step:nth-child(n+3){border-top:1px solid var(--line-2);}
+  .strat-step::after{display:none;}
+  .bridge-inner{grid-template-columns:1fr;gap:24px;}
+  .bridge--rev .bridge-fig{order:0;}
+  .bridge-sub{max-width:none;}
+}
+@media (max-width:720px){
+  .gf-legend{grid-auto-flow:row;gap:6px;}
+  .gf-line{grid-template-columns:36px minmax(0,1fr) 46px;gap:8px;}
+  .strat-grid{grid-template-columns:1fr;}
+  .strat-step{border-left:0;border-top:1px solid var(--line-2);}
+  .strat-step:first-child{border-top:0;}
+}
 </style>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important;}.nav-toggle{display:none !important;}</style></noscript>
 <!-- 지역·업종 구조화 데이터 -->
@@ -1555,8 +1635,50 @@ section[id]{scroll-margin-top:80px;}
           <li><b>4등급</b><span>24% · 누적 90%</span></li>
           <li><b>5등급</b><span>10% · 누적 100%</span></li>
         </ul>
-        <p class="r28-note">※ 9등급제에서는 1등급이 상위 4%, 1·2등급 누적이 11%였습니다. 5등급제에서는 상위 10%가 모두 1등급이 되어, 상위권 지원자 다수가 같은 등급 안에 묶입니다.</p>
+        <p class="r28-note">※ 5등급제에서는 상위 10%가 모두 1등급이 되어, 상위권 지원자 다수가 같은 등급 안에 묶입니다.</p>
       </div>
+
+      <!-- 인포그래픽 · 9등급제 vs 5등급제 100명 비교 -->
+      <figure class="gf reveal" aria-labelledby="gf-title">
+        <div class="gf-head">
+          <div>
+            <h4 id="gf-title">같은 1등급, 같은 학생 수가 아닙니다</h4>
+            <p>학생 100명을 한 줄로 세웠을 때 등급이 끊기는 자리입니다. 5등급제는 2025학년도 고1(2028학년도 입시)부터 적용됩니다.</p>
+          </div>
+          <div class="gf-legend" aria-hidden="true">
+            <span class="lg lg--9"><i></i>9등급제 · 2027학년도까지</span>
+            <span class="lg lg--5"><i></i>5등급제 · 2028학년도부터</span>
+          </div>
+        </div>
+
+        <div class="gf-body" role="img" aria-label="학생 100명 기준 비교. 1등급은 9등급제 4명에서 5등급제 10명으로 2.5배, 1·2등급 누적은 11명에서 34명으로 3.1배, 3등급까지 누적은 23명에서 66명으로 2.9배로 늘어납니다.">
+          <div class="gf-group">
+            <div class="gf-gname"><b>1등급</b><span class="gf-x">2.5배</span></div>
+            <div class="gf-lines">
+              <div class="gf-line"><span class="gf-tag">9등급</span><span class="gf-track"><i class="gf-bar gf-bar--9" style="width:4%"></i></span><b class="gf-num">4명</b></div>
+              <div class="gf-line"><span class="gf-tag">5등급</span><span class="gf-track"><i class="gf-bar gf-bar--5" style="width:10%"></i></span><b class="gf-num">10명</b></div>
+            </div>
+          </div>
+
+          <div class="gf-group">
+            <div class="gf-gname"><b>1·2등급 누적</b><span class="gf-x">3.1배</span></div>
+            <div class="gf-lines">
+              <div class="gf-line"><span class="gf-tag">9등급</span><span class="gf-track"><i class="gf-bar gf-bar--9" style="width:11%"></i></span><b class="gf-num">11명</b></div>
+              <div class="gf-line"><span class="gf-tag">5등급</span><span class="gf-track"><i class="gf-bar gf-bar--5" style="width:34%"></i></span><b class="gf-num">34명</b></div>
+            </div>
+          </div>
+
+          <div class="gf-group">
+            <div class="gf-gname"><b>3등급까지 누적</b><span class="gf-x">2.9배</span></div>
+            <div class="gf-lines">
+              <div class="gf-line"><span class="gf-tag">9등급</span><span class="gf-track"><i class="gf-bar gf-bar--9" style="width:23%"></i></span><b class="gf-num">23명</b></div>
+              <div class="gf-line"><span class="gf-tag">5등급</span><span class="gf-track"><i class="gf-bar gf-bar--5" style="width:66%"></i></span><b class="gf-num">66명</b></div>
+            </div>
+          </div>
+        </div>
+
+        <figcaption class="gf-note">막대 길이는 100명 중 인원수입니다. 회색 세로선은 25명 단위. 1등급이 2.5배로 늘어난 만큼 같은 1등급 안에서 갈리는 것은 성취도·세특·이수 과목입니다.</figcaption>
+      </figure>
 
       <div class="r28-nums reveal">
         <div>
@@ -1646,9 +1768,8 @@ section[id]{scroll-margin-top:80px;}
         <div>
           <h2 class="sec-title display" id="cases-title">실제 합격 기록으로 보여드립니다</h2>
           <p class="sec-lede">
-            상담은 '어디를 쓸까'를 정하는 자리가 아니라, 남은 시간을 어떻게 쓸지를 정하는 자리입니다.
-            아래는 2027학년도 수시와 최근 3년간 실제로 합격한 대학, 그리고 그 결과를 만든 컨설팅 원칙입니다.
-            한 명의 기록을 끝까지 들여다보는 소수정예 1:1 지도를 원칙으로 합니다.
+            상담은 '어디를 쓸까'가 아니라 '남은 시간을 어떻게 쓸까'를 정하는 자리입니다.
+            2027학년도 수시와 최근 3년간 실제로 합격한 대학, 그 결과를 만든 원칙을 함께 보세요.
           </p>
         </div>
       </div>
@@ -1826,6 +1947,24 @@ section[id]{scroll-margin-top:80px;}
     </div>
   </section>
 
+  <!-- ============ 브릿지 · 기록에서 경로로 ============ -->
+  <section class="bridge" aria-labelledby="bridge-title">
+    <div class="wrap bridge-inner">
+      <div class="bridge-text">
+        <span class="kicker">From Record to Route</span>
+        <p class="bridge-quote" id="bridge-title">생기부는 완성된 문서가 아니라, <em>아직 쓰이고 있는 기록</em>입니다.</p>
+        <p class="bridge-sub">그래서 점수보다 기록의 맥락을 먼저 읽습니다. 남은 학기에 무엇을 더할 수 있는지가 합격의 경로를 바꿉니다.</p>
+        <a class="link-arrow" href="#apply">기록 진단부터 시작하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <figure class="bridge-fig">
+        <picture>
+          <source srcset="img/editorial-desk.webp" type="image/webp">
+          <img src="img/editorial-desk-860.jpg" alt="입시 상담 데스크를 표현한 일러스트 — 펼친 노트와 가지런히 정리된 자료, 만년필과 안경" width="1400" height="788" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
   <!-- ============ 04 컨설턴트 ============ -->
   <section class="section section--paper" id="consultants" aria-labelledby="consult-title">
     <div class="wrap">
@@ -1995,9 +2134,9 @@ section[id]{scroll-margin-top:80px;}
             <div>
               <h3>고액 패키지 대신, 거품을 뺀 합리적인 비용</h3>
               <p>
-                수백만 원대 패키지를 먼저 제안하는 대형 학원·컨설팅사와 달리, 상담 접수부터 진단·로드맵·원서 배치까지
-                <b>대표 컨설턴트가 직접</b> 맡습니다. 중간 영업·중개 단계를 두지 않으므로
-                <b>업계 최저 수준의 합리적인 비용</b>으로 운영할 수 있고, 학생에게 실제로 필요한 범위만 안내드립니다.
+                수백만 원대 패키지를 먼저 제안하는 대신, 접수부터 진단·로드맵·원서 배치까지
+                <b>대표 컨설턴트가 직접</b> 맡습니다. 영업·중개 단계가 없으니
+                <b>업계 최저 수준의 합리적인 비용</b>으로 운영하고, 학생에게 필요한 범위만 안내드립니다.
                 상담 전 비용 고지 없이 결제를 요구하는 일은 없습니다.
               </p>
             </div>
@@ -2020,9 +2159,42 @@ section[id]{scroll-margin-top:80px;}
           <h2 class="sec-title display" id="prog-title">전형별로, 준비의 순서가 다릅니다</h2>
           <p class="sec-lede">
             수시는 기록을 쌓는 일, 정시는 점수를 배치하는 일, 특목고는 가능성을 번역하는 일입니다.
-            아래 탭에서 각 트랙의 커리큘럼과 기대 결과를 확인하세요.
           </p>
         </div>
+      </div>
+
+      <!-- 도해 · 성적표에서 원서까지 4단계 -->
+      <div class="strat reveal" aria-labelledby="strat-title">
+        <div class="strat-head">
+          <h3 id="strat-title">성적표에서 원서까지, 네 단계 <span>4-Step Roadmap</span></h3>
+          <p>트랙이 달라도 순서는 같습니다. 진단 없이 전략부터 정하지 않습니다.</p>
+        </div>
+        <ol class="strat-grid">
+          <li class="strat-step">
+            <span class="s-ic"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span class="s-num">01</span>
+            <h4>진단</h4>
+            <p>생기부·성적표를 전형 평가요소로 환산해 <b>현재 위치</b>를 확인합니다.</p>
+          </li>
+          <li class="strat-step">
+            <span class="s-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+            <span class="s-num">02</span>
+            <h4>목표</h4>
+            <p>지원 가능한 전형과 대학군을 <b>수능최저까지 계산해</b> 좁힙니다.</p>
+          </li>
+          <li class="strat-step">
+            <span class="s-ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <span class="s-num">03</span>
+            <h4>실행</h4>
+            <p>학기별 세특·과목 선택·수능 과제를 <b>남은 기간에 배분</b>합니다.</p>
+          </li>
+          <li class="strat-step">
+            <span class="s-ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+            <span class="s-num">04</span>
+            <h4>배치</h4>
+            <p>수시 6장과 가·나·다군 조합을 확정하고 서류·면접을 마무리합니다.</p>
+          </li>
+        </ol>
       </div>
 
       <div class="tabs">
@@ -2041,9 +2213,8 @@ section[id]{scroll-margin-top:80px;}
               <h3>학생부종합 · 교과 · 세특 · 면접 <span style="font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--gold-dark);display:block;margin-top:8px">9등급제 · 5등급제 모두 대응</span></h3>
               <p>
                 생기부는 '완성된 문서'가 아니라 '진행 중인 기록'입니다.
-                지금 상태를 평가요소로 환산해 진단하고, 남은 학기 동안 무엇을 어떤 순서로 쌓을지 정리합니다.
-                2028학년도부터는 5등급제로 1등급이 10%까지 늘어 <strong>등급 숫자의 변별력이 약해집니다.</strong>
-                같은 1등급 안에서 갈리는 것은 세특의 깊이, 과목 선택의 정합성, 면접에서 설명되는 과정입니다.
+                지금 상태를 평가요소로 환산해 진단하고, 남은 학기에 쌓을 것을 정리합니다.
+                2028학년도부터는 1등급이 10%로 늘어 등급의 변별력이 약해지므로, <strong>같은 1등급 안에서 갈리는 세특·과목 선택·면접</strong>을 준비합니다.
               </p>
               <dl class="p-target">
                 <dt>이런 학생에게</dt>
@@ -2089,11 +2260,8 @@ section[id]{scroll-margin-top:80px;}
               <div class="p-kicker">Track II — 정시</div>
               <h3>가/나/다군 최적 배치 · 통합형 수능 대응</h3>
               <p>
-                정시는 점수만으로 결정되지 않습니다. 모집군 구조와 대학별 반영비율,
-                표준점수·백분위 활용 방식까지 함께 놓고 봐야 같은 점수로 더 나은 선택이 가능합니다.
-                2028학년도 수능은 선택과목 없이 국어·수학 공통 범위로 치르고, 탐구는 <strong>통합사회·통합과학에 모두 응시</strong>합니다.
-                수능 변별력이 약해지는 만큼 서울대 정시 일반전형이 교과역량평가를 40% 반영하는 것처럼
-                <strong>정시에서도 학생부를 보는 대학이 늘었습니다.</strong>
+                정시는 점수만으로 결정되지 않습니다. 모집군 구조와 대학별 반영비율, 표준점수·백분위 활용까지 함께 봐야 같은 점수로 더 나은 선택이 나옵니다.
+                2028학년도 수능은 선택과목 없이 치르고 탐구는 <strong>통합사회·통합과학에 모두 응시</strong>하며, 서울대 정시 일반전형이 교과역량평가 40%를 반영하듯 <strong>정시에서도 학생부를 보는 대학이 늘었습니다.</strong>
               </p>
               <dl class="p-target">
                 <dt>이런 학생에게</dt>
@@ -2185,10 +2353,8 @@ section[id]{scroll-margin-top:80px;}
               <div class="p-kicker">Track IV — 연간 관리</div>
               <h3>연간 로드맵 &amp; 생기부 마감 관리</h3>
               <p>
-                입시는 한 번의 상담으로 끝나지 않습니다. 학기 초에 방향을 잡고,
-                마감 직전에 흔들리지 않도록 연간 흐름을 함께 관리합니다.
-                고교학점제에서는 <strong>1학년의 과목 선택이 3학년의 생기부</strong>를 만들기 때문에,
-                2028·2029학년도(현 고2·고1)는 학기 시작 전에 이수 로드맵을 먼저 잡습니다.
+                입시는 한 번의 상담으로 끝나지 않습니다. 학기 초에 방향을 잡고 마감 직전에 흔들리지 않도록 흐름을 함께 관리합니다.
+                고교학점제에서는 <strong>1학년의 과목 선택이 3학년의 생기부</strong>를 만들기에, 2028·2029학년도(현 고2·고1)는 학기 시작 전에 이수 로드맵을 먼저 잡습니다.
               </p>
               <dl class="p-target">
                 <dt>이런 학생에게</dt>
@@ -2529,7 +2695,7 @@ section[id]{scroll-margin-top:80px;}
           </h3>
           <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7">
             <div class="faq-a-inner">
-              <p>등급을 받기는 쉬워지지만, <em>등급의 변별력은 떨어집니다</em>. 2028학년도 5등급제에서는 상위 10%가 모두 1등급이고, 2등급까지가 누적 34%입니다. 대학은 등급만으로 지원자를 가릴 수 없으니 성취도(A~E)와 성취도별 분포비율, 세특에 담긴 탐구 과정, 권장 과목 이수 여부를 함께 봅니다. 대학마다 반영 과목 수와 진로·융합선택 처리 방식, 등급별 환산점수가 달라 <em>같은 성적표로도 결과가 달라집니다</em>. 그래서 상담에서는 1등급 여부보다 '어떤 과목에서 어떤 성취를 남겼는가'를 먼저 진단합니다.</p>
+              <p>등급을 받기는 쉬워지지만, <em>등급의 변별력은 떨어집니다</em>. 2028학년도 5등급제에서는 상위 10%가 모두 1등급이고, 2등급까지가 누적 34%입니다. 대학은 성취도(A~E)와 분포비율, 세특의 탐구 과정, 권장 과목 이수 여부를 함께 봅니다. 대학마다 반영 과목과 환산 방식이 달라 <em>같은 성적표로도 결과가 달라지므로</em>, 상담에서는 1등급 여부보다 '어떤 과목에서 어떤 성취를 남겼는가'를 먼저 진단합니다.</p>
             </div>
           </div>
         </div>
