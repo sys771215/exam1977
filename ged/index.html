@@ -1307,6 +1307,141 @@ section[id]{scroll-margin-top:80px;}
   .path{border-left:0;border-top:1px solid var(--line-2);}
   .path:first-child{border-top:0;}
 }
+
+/* ============================================================
+   2026-12 · 인포그래픽 키트 — 글줄 대신 도해로 읽히게
+   ============================================================ */
+.ix{margin-top:clamp(26px,3.2vw,42px);}
+.ix-card{border:1px solid var(--line-2);background:var(--white);padding:clamp(18px,2.2vw,28px) clamp(16px,2.4vw,30px);}
+.section--dark .ix-card,.ix-card--dark{border-color:var(--line-dark);background:rgba(255,255,255,.035);}
+.ix-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;}
+.ix-head h4{font-family:var(--serif);font-size:clamp(17px,1.8vw,20.5px);font-weight:600;letter-spacing:-.015em;line-height:1.45;color:var(--navy-900);}
+.section--dark .ix-head h4{color:#fff;}
+.ix-head p{margin-top:8px;font-size:14px;line-height:1.72;color:var(--muted);max-width:58ch;}
+.section--dark .ix-head p{color:rgba(255,255,255,.8);}
+.ix-tag{flex:none;font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dark);border:1px solid rgba(197,155,95,.5);padding:4px 9px;line-height:1.4;}
+.section--dark .ix-tag{color:var(--gold-light);border-color:rgba(197,155,95,.45);}
+.ix-note{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:var(--muted-2);}
+.section--dark .ix-note{color:rgba(255,255,255,.64);}
+
+/* --- (1) 3열 Before → After --- */
+.ix-ba3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:18px;background:var(--line-2);border:1px solid var(--line-2);}
+.ix-ba-col{background:var(--white);padding:16px 15px 17px;display:flex;flex-direction:column;gap:9px;}
+.section--dark .ix-ba-col{background:rgba(255,255,255,.04);}
+.ix-ba-col > .lbl{font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dark);font-weight:600;}
+.section--dark .ix-ba-col > .lbl{color:var(--gold-light);}
+.ix-pill{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line-2);background:var(--paper);}
+.ix-pill b{font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.3;}
+.ix-pill span{font-family:var(--sans);font-size:13.5px;color:var(--muted-2);white-space:nowrap;}
+.ix-pill--new{background:var(--navy-900);border-color:var(--navy-900);}
+.ix-pill--new b{color:#fff;}
+.ix-pill--new span{color:var(--gold-light);}
+.ix-ba-arrow{display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12px;letter-spacing:.1em;color:var(--gold-dark);}
+.section--dark .ix-ba-arrow{color:var(--gold-light);}
+.ix-ba-arrow::before{content:"";flex:none;width:18px;height:1px;background:currentColor;opacity:.7;}
+.ix-ba-memo{margin-top:auto;font-size:13.5px;line-height:1.65;color:var(--ink-2);}
+.section--dark .ix-ba-memo{color:rgba(255,255,255,.86);}
+
+/* --- (2) 4단계 흐름 노드 --- */
+.ix-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border:1px solid var(--line-2);background:var(--white);}
+.ix-node{position:relative;padding:16px 15px 18px;border-left:1px solid var(--line-2);}
+.ix-node:first-child{border-left:0;}
+.ix-node .step{font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;color:var(--gold-dark);}
+.ix-node b{display:block;margin-top:5px;font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--navy-900);letter-spacing:-.01em;line-height:1.4;}
+.ix-node .tx{display:block;margin-top:5px;font-size:13.5px;line-height:1.6;color:var(--muted);}
+.ix-node::after{content:"";position:absolute;right:-5px;top:50%;width:8px;height:8px;margin-top:-4px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg);background:var(--white);z-index:2;}
+.ix-node:last-child::after{display:none;}
+.ix-node--key{background:rgba(197,155,95,.09);}
+.ix-node--key::after{background:var(--paper);}
+
+/* --- (3) KPI 타일 --- */
+.ix-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:18px;background:var(--line-2);border:1px solid var(--line-2);}
+.ix-kpi{background:var(--white);padding:15px 14px;}
+.ix-kpi b{display:block;font-family:var(--serif);font-size:clamp(19px,2vw,25px);font-weight:600;letter-spacing:-.02em;color:var(--navy-900);line-height:1.2;font-variant-numeric:tabular-nums;}
+.ix-kpi span{display:block;margin-top:6px;font-size:13px;line-height:1.55;color:var(--muted);}
+
+/* --- (4) 도넛 + 범례 --- */
+.ix-split{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;margin-top:18px;}
+.ix-donut{width:clamp(132px,15vw,166px);aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--navy-900) 0 80.8%,var(--gold) 80.8% 100%);}
+.ix-donut::after{content:"";position:absolute;inset:23%;border-radius:50%;background:var(--white);}
+.section--dark .ix-donut::after{background:var(--navy-900);}
+.ix-donut > span{position:relative;z-index:1;text-align:center;font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;color:var(--muted-2);line-height:1.4;}
+.ix-donut > span b{display:block;font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);color:var(--navy-900);letter-spacing:-.02em;}
+.ix-lines{display:grid;gap:10px;}
+.ix-line{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:14px;color:var(--ink-2);}
+.ix-line i{display:block;width:12px;height:12px;background:var(--navy-900);align-self:center;}
+.ix-line i.gold{background:var(--gold);}
+.ix-line b{font-family:var(--serif);font-size:15px;color:var(--navy-900);font-variant-numeric:tabular-nums;}
+.ix-line span{font-size:13.5px;color:var(--muted);}
+
+/* --- (5) 가로 막대 --- */
+.ix-bars{display:grid;gap:11px;margin-top:18px;}
+.ix-brow{display:grid;grid-template-columns:minmax(72px,98px) minmax(0,1fr) auto;gap:10px;align-items:center;}
+.ix-brow .nm{font-size:13.5px;color:var(--ink-2);line-height:1.4;}
+.ix-btrack{position:relative;height:13px;background:var(--paper-3);background-image:repeating-linear-gradient(90deg,rgba(15,23,42,.09) 0 1px,transparent 1px 25%);}
+.ix-btrack i{display:block;height:100%;background:linear-gradient(90deg,var(--navy-700),var(--navy-900));}
+.ix-btrack i.gold{background:linear-gradient(90deg,var(--gold),var(--gold-dark));}
+.ix-brow .no{font-family:var(--serif);font-size:14px;color:var(--navy-900);font-variant-numeric:tabular-nums;text-align:right;min-width:44px;}
+
+/* --- (6) 아이콘 타일 --- */
+.ix-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:18px;background:var(--line-2);border:1px solid var(--line-2);}
+.ix-tile{background:var(--white);padding:15px 14px;}
+.ix-tile svg{width:19px;height:19px;color:var(--gold-dark);}
+.ix-tile b{display:block;margin-top:8px;font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--navy-900);line-height:1.45;letter-spacing:-.01em;}
+.ix-tile span{display:block;margin-top:4px;font-size:13.5px;line-height:1.6;color:var(--muted);}
+
+/* --- (7) 비교표(기존 .matrix 재사용) 보조 --- */
+.ix-vs{margin-top:16px;}
+.ix-vs .matrix td.hi{background:rgba(197,155,95,.10);color:var(--navy-900);font-weight:500;}
+.ix-vs .matrix td.no{color:var(--muted-2);}
+
+/* --- (8) 3구간 타임라인 --- */
+.ix-tl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;padding-top:0;}
+.ix-tl::before{content:"";position:absolute;left:4px;right:4px;top:5px;height:1px;background:var(--line-2);}
+.ix-tl-seg{position:relative;padding:0 18px 0 0;}
+.ix-tl-seg::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--white);border:1px solid var(--gold-dark);}
+.ix-tl-seg.now::before{background:var(--gold);border-color:var(--gold-dark);}
+.ix-tl-seg .yr{margin-top:16px;font-family:var(--serif);font-size:15px;color:var(--gold-dark);letter-spacing:.02em;}
+.ix-tl-seg > b{display:block;margin-top:3px;font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--navy-900);letter-spacing:-.01em;}
+.ix-tl-seg > span{display:block;margin-top:3px;font-size:13.5px;line-height:1.6;color:var(--muted);}
+
+/* --- (9) 퍼널 --- */
+.ix-funnel{display:grid;gap:9px;margin-top:18px;justify-items:center;}
+.ix-fstep{width:100%;display:flex;align-items:center;gap:12px;padding:11px 15px;border:1px solid var(--line-2);background:var(--white);}
+.ix-fstep:nth-child(2){width:92%;}
+.ix-fstep:nth-child(3){width:84%;}
+.ix-fstep:nth-child(4){width:76%;background:var(--navy-900);border-color:var(--navy-900);}
+.ix-fstep b{font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--navy-900);letter-spacing:-.01em;white-space:nowrap;}
+.ix-fstep span{font-size:13.5px;color:var(--muted);}
+.ix-fstep:nth-child(4) b{color:#fff;}
+.ix-fstep:nth-child(4) span{color:var(--gold-light);}
+
+/* --- (10) 칩 묶음 --- */
+.ix-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+.ix-chips span{font-size:13.5px;letter-spacing:.01em;color:var(--ink-2);border:1px solid var(--line-2);background:var(--paper);padding:6px 10px;border-radius:999px;}
+.section--dark .ix-chips span{color:rgba(255,255,255,.9);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);}
+
+@media (max-width:900px){
+  .ix-ba3{grid-template-columns:1fr;}
+  .ix-flow{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ix-node:nth-child(3){border-left:0;}
+  .ix-node:nth-child(n+3){border-top:1px solid var(--line-2);}
+  .ix-node::after{display:none;}
+  .ix-kpis{grid-template-columns:1fr 1fr;}
+  .ix-split{grid-template-columns:1fr;}
+  .ix-tl{grid-template-columns:1fr;padding-left:20px;}
+  .ix-tl::before{left:5px;right:auto;top:6px;bottom:6px;width:1px;height:auto;}
+  .ix-tl-seg{padding:0 0 22px 0;}
+  .ix-tl-seg::before{left:-20px;top:4px;}
+  .ix-tl-seg .yr{margin-top:0;}
+  .ix-fstep,.ix-fstep:nth-child(2),.ix-fstep:nth-child(3),.ix-fstep:nth-child(4){width:100%;}
+}
+@media (max-width:520px){
+  .ix-flow{grid-template-columns:1fr;}
+  .ix-node{border-left:0;border-top:1px solid var(--line-2);}
+  .ix-node:first-child{border-top:0;}
+}
+
 </style>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 <!-- 구조화 데이터: 검정고시 전문 기관 -->
@@ -1439,9 +1574,7 @@ section[id]{scroll-margin-top:80px;}
         </h1>
         <p class="hero-copy">
           검정고시는 '내신이 없는' 것이 아니라, <strong>대학마다 다른 표로 환산되는 내신</strong>입니다.
-          같은 100점이 한 대학에서는 2등급대, 다른 대학에서는 3등급대로 바뀌고,
-          99점과 100점 사이에서 구간이 갈립니다. 그래서 검정고시 전형은 점수를 올리는 일보다
-          <strong>어느 대학의 어떤 전형에 그 점수를 쓰는지</strong>를 먼저 정하는 일이 됩니다.
+          어느 대학의 어떤 전형에 그 점수를 쓸지가 먼저입니다.
         </p>
         <div class="hero-actions">
           <a class="btn btn--gold" href="#apply">1:1 상담 신청 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1500,35 +1633,35 @@ section[id]{scroll-margin-top:80px;}
           <svg class="emblem" aria-hidden="true"><use href="#em-consult"/></svg>
           <div>
             <h3>검정고시 전형만 다룹니다</h3>
-            <p>재학생 전형이 아니라 검정고시 출신자가 실제로 쓸 수 있는 전형만 추립니다.</p>
+            <p>검정고시 출신이 쓸 수 있는 전형만</p>
           </div>
         </div>
         <div class="badge">
           <svg class="emblem" aria-hidden="true"><use href="#em-analysis"/></svg>
           <div>
             <h3>대학별 환산표를 먼저 계산</h3>
-            <p>성적증명서를 대학별 환산표에 넣어 등급과 점수를 비교한 뒤 상담합니다.</p>
+            <p>성적증명서를 환산표에 먼저 대입</p>
           </div>
         </div>
         <div class="badge">
           <svg class="emblem" aria-hidden="true"><use href="#em-report"/></svg>
           <div>
             <h3>리포트로 남기는 상담</h3>
-            <p>지원 가능 대학·전형·일정·서류를 문서로 정리해 드립니다.</p>
+            <p>대학·전형·일정·서류를 문서로</p>
           </div>
         </div>
         <div class="badge">
           <svg class="emblem" aria-hidden="true"><use href="#em-privacy"/></svg>
           <div>
             <h3>성적·신상정보 보호</h3>
-            <p>상담 목적 외 사용하지 않으며, 상담 종료 후 파기합니다.</p>
+            <p>목적 외 사용·종료 후 파기</p>
           </div>
         </div>
       </div>
 
       <div class="value-band reveal">
         <span class="vb-tag">Reasonable Cost</span>
-        <p><b>업계 최저 수준의 합리적인 컨설팅 비용.</b> 성적표 환산부터 지원 전형 선택·원서 배치까지 대표 컨설턴트가 직접 진행해, 불필요한 영업·중개 단계의 거품을 뺀 비용으로 운영합니다.</p>
+        <p><b>거품을 뺀 합리적인 비용.</b> 환산부터 원서 배치까지 대표가 직접 — 필요한 범위만 안내합니다.</p>
       </div>
     </div>
   </div>
@@ -1543,10 +1676,7 @@ section[id]{scroll-margin-top:80px;}
         </div>
         <div>
           <h2 class="sec-title display" id="check-title">검정고시로 대학을 준비한다면,<br>지금 이런 지점에서 막힙니다</h2>
-          <p class="sec-lede">
-            해당되는 항목을 눌러 보세요. 3개 이상 체크하셨다면 전형 설계를 먼저 점검해야 하는 시점입니다.
-            체크한 내용은 상담 신청서에 그대로 정리됩니다.
-          </p>
+          <p class="sec-lede">3개 이상 체크되면 전형 설계를 먼저 점검할 시점입니다. 체크한 항목은 신청서로 넘어갑니다.</p>
         </div>
       </div>
 
@@ -1624,53 +1754,74 @@ section[id]{scroll-margin-top:80px;}
         </div>
         <div>
           <h2 class="sec-title display" id="structure-title">검정고시 2028 대입은<br>세 가지가 동시에 바뀝니다</h2>
-          <p class="sec-lede">
-            5등급제로 내신 체제가 바뀌고, 수능은 통합형으로, 검정고시 점수의 환산 기준도 대학별로 다시 짜였습니다.
-            이 세 가지가 한꺼번에 적용되는 첫 학년도가 <b>2028학년도</b>입니다.
-          </p>
+          <p class="sec-lede">5등급제·통합형 수능·대학별 환산표가 한꺼번에 적용되는 첫 학년도가 2028학년도입니다.</p>
+        </div>
+      </div>
+
+      <!-- 도해 · 3대 변화 구조 -->
+      <div class="ix reveal">
+        <div class="ix-card">
+          <div class="ix-head">
+            <div>
+              <h4>무엇이, 어떻게 바뀌는가</h4>
+              <p>검정고시 출신자에게는 세 번째 변화(대학별 환산)가 가장 크게 작용합니다.</p>
+            </div>
+            <span class="ix-tag">3 Big Changes</span>
+          </div>
+          <div class="ix-ba3">
+            <div class="ix-ba-col">
+              <span class="lbl">내신</span>
+              <div class="ix-pill"><b>9등급제</b><span>1등급 4%</span></div>
+              <span class="ix-ba-arrow">2028학년도부터</span>
+              <div class="ix-pill ix-pill--new"><b>5등급제</b><span>1등급 10%</span></div>
+              <p class="ix-ba-memo">한 등급이 결과를 바꾸는 폭이 커졌습니다.</p>
+            </div>
+            <div class="ix-ba-col">
+              <span class="lbl">수능</span>
+              <div class="ix-pill"><b>선택과목형</b><span>문·이과 분리</span></div>
+              <span class="ix-ba-arrow">2027.11.18 첫 시행</span>
+              <div class="ix-pill ix-pill--new"><b>통합형</b><span>국·수 공통</span></div>
+              <p class="ix-ba-memo">통합사회·통합과학에 모두 응시 (각 25문항 40분)</p>
+            </div>
+            <div class="ix-ba-col">
+              <span class="lbl">검정고시 환산</span>
+              <div class="ix-pill"><b>전국 공통 기준</b><span>없음</span></div>
+              <span class="ix-ba-arrow">2028 시행계획</span>
+              <div class="ix-pill ix-pill--new"><b>대학별 환산표</b><span>5등급 기준</span></div>
+              <p class="ix-ba-memo">같은 성적표가 대학마다 다른 등급이 됩니다.</p>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="r28-cards reveal">
         <article class="r28-card">
           <span class="tag">내신 5등급제</span>
-          <h3>1등급 10% · 5등급 10%,<br>한 등급의 무게가 커졌습니다</h3>
-          <p class="lead">
-            2028학년도부터 고교 내신은 9등급제에서 <b>5등급제</b>로 바뀝니다. 등급이 줄어 같은 등급 안에 들어오는 학생 범위가 넓어졌고,
-            그만큼 한 등급이 결과를 바꾸는 폭이 커졌습니다.
-          </p>
+          <h3>등급이 5개로 줄고,<br>한 등급의 무게가 커졌습니다</h3>
           <ul>
             <li>1등급 <b>10%</b> · 2등급 24% · 3등급 32% · 4등급 24% · 5등급 10%</li>
-            <li>석차등급과 함께 <b>성취도 A~E</b>가 기재되고, 진로선택·융합선택도 5등급으로 반영</li>
-            <li>대학은 등급별 점수표·등급×성취도 결합표·평균등급 구간표로 교과 점수를 산출</li>
+            <li>성취도 A~E 병기, 진로선택·융합선택도 5등급</li>
+            <li>대학은 등급별 점수표·결합표·구간표로 교과 점수를 산출</li>
           </ul>
         </article>
 
         <article class="r28-card">
           <span class="tag">통합형 수능</span>
-          <h3>선택과목이 사라지고,<br>탐구는 두 과목 모두 응시합니다</h3>
-          <p class="lead">
-            2028학년도 수능은 <b>2027년 11월 18일</b> 시행됩니다. 국어·수학의 선택과목이 폐지되고,
-            탐구는 <b>통합사회와 통합과학을 모두</b> 치릅니다. 검정고시 출신자도 같은 시험을 봅니다.
-          </p>
+          <h3>선택과목 폐지,<br>탐구는 두 과목 모두</h3>
           <ul>
-            <li>통합사회·통합과학 각 <b>25문항 40분</b>, 두 과목 모두 응시</li>
-            <li>수능 등급은 <b>9등급제 유지</b> — 수능최저는 여전히 등급 합으로 계산</li>
-            <li>정시에서 학생부를 보는 대학은 검정고시 출신자에게 <b>교과역량평가·대체서식</b>을 요구</li>
+            <li>2028학년도 수능 · <b>2027년 11월 18일</b> 시행</li>
+            <li>통합사회·통합과학 각 25문항 40분, 둘 다 응시</li>
+            <li>수능 등급은 <b>9등급제 유지</b> → 수능최저는 등급 합</li>
           </ul>
         </article>
 
         <article class="r28-card">
           <span class="tag">검정고시 비교내신</span>
           <h3>같은 100점이<br>대학에 따라 2등급, 3등급</h3>
-          <p class="lead">
-            검정고시는 과목별 절대평가입니다. 대학은 전 과목 평균이나 과목별 점수를 <b>자체 환산표</b>로 등급·점수로 바꿉니다.
-            전국 공통 기준은 없고, 5등급제 기준으로 표가 새로 만들어졌습니다.
-          </p>
           <ul>
-            <li><b>평균 구간표형</b> — 전 과목 평균을 등급 구간에 대입 (예: 인천대)</li>
-            <li><b>과목별 점수표형</b> — 과목 점수를 구간별 점수로 바꿔 합산 (예: 제주대·강원대)</li>
-            <li><b>가중치형</b> — 국어·영어·수학에 높은 단위를 주고 가중 평균</li>
+            <li><b>평균 구간표형</b> — 전 과목 평균을 구간에 대입 (예: 인천대)</li>
+            <li><b>과목별 점수표형</b> — 과목 점수를 구간별 점수로 (예: 제주대·강원대)</li>
+            <li><b>가중치형</b> — 국·영·수에 높은 단위를 주고 가중 평균</li>
           </ul>
         </article>
       </div>
@@ -1686,7 +1837,7 @@ section[id]{scroll-margin-top:80px;}
       <figure class="conv reveal" aria-labelledby="conv-title">
         <div class="conv-head">
           <h4 id="conv-title">같은 성적표, 대학마다 다른 자리</h4>
-          <p>전국 공통 환산 기준은 없습니다. 대학이 공개한 2028학년도 시행계획의 환산표에 같은 점수를 넣으면 이렇게 갈립니다.</p>
+          <p>2028학년도 시행계획의 환산표에 같은 점수를 넣으면 이렇게 갈립니다.</p>
         </div>
         <div class="conv-input">
           <span class="ci-label">검정고시 성적표</span>
@@ -1716,14 +1867,33 @@ section[id]{scroll-margin-top:80px;}
             <p class="read">고교 2등급이 481점 — 만점을 받아도 2~3등급 사이에 놓입니다.</p>
           </article>
         </div>
-        <figcaption class="conv-note">※ 2028학년도 대학입학전형 시행계획에 공개된 환산 사례입니다. 전형별·모집단위별로 반영 교과와 배점이 달라, 최종 적용은 2028학년도 수시 모집요강으로 확인해야 합니다.</figcaption>
+        <figcaption class="conv-note">※ 대학이 공개한 2028학년도 시행계획의 환산 사례입니다. 전형별·모집단위별로 반영 교과와 배점이 달라, 최종 적용은 2028학년도 수시 모집요강으로 확인해야 합니다.</figcaption>
       </figure>
+
+      <!-- 도해 · 성적표에서 지원 대학까지 -->
+      <div class="ix reveal">
+        <div class="ix-card">
+          <div class="ix-head">
+            <div>
+              <h4>성적표가 '지원 가능 대학'이 되기까지</h4>
+              <p>순서를 건너뛰면 점수가 있어도 원서를 쓸 수 없습니다.</p>
+            </div>
+            <span class="ix-tag">4 Steps</span>
+          </div>
+          <div class="ix-funnel">
+            <div class="ix-fstep"><b>① 성적표</b><span>검정고시 성적증명서 · 과목별 절대평가</span></div>
+            <div class="ix-fstep"><b>② 환산</b><span>대학별 환산표 3종에 대입 → 등급·점수</span></div>
+            <div class="ix-fstep"><b>③ 전형 추리기</b><span>지원 가능한 전형만 남김 (학교장추천·지역인재 제외)</span></div>
+            <div class="ix-fstep"><b>④ 수시 6장 배치</b><span>환산점수 + 수능최저로 상향·적정·안정</span></div>
+          </div>
+        </div>
+      </div>
 
       <div class="r28-who reveal">
         <div class="matrix-head">
           <div>
             <h3>검정고시 점수는 이렇게 등급이 됩니다</h3>
-            <p>2028학년도 대학입학전형 시행계획에 공개된 실제 환산 사례입니다. 같은 성적표라도 대학마다 결과가 다릅니다.</p>
+            <p>대학이 공개한 실제 환산 사례입니다.</p>
           </div>
         </div>
         <div class="matrix-wrap">
@@ -1767,45 +1937,33 @@ section[id]{scroll-margin-top:80px;}
             </tbody>
           </table>
         </div>
-        <p class="matrix-note">
-          ※ 표는 각 대학이 공개한 2028학년도 대학입학전형 시행계획의 환산표를 요약한 것입니다. 전형별·모집단위별로 반영 교과와 배점이 다르며,
-          최종 적용은 2027년 공고되는 2028학년도 수시 모집요강으로 확인해야 합니다.
-        </p>
+        <p class="matrix-note">※ 각 대학 2028 시행계획의 환산표 요약. 전형·모집단위별 반영 교과가 달라 최종 적용은 모집요강으로 확인합니다.</p>
       </div>
 
       <div class="ged-2col">
         <div class="ged-callout reveal">
           <h4>100점과 98점 사이에서 등급이 갈립니다</h4>
-          <p>
-            환산표는 <b>100 / 99~95 / 94~90</b>처럼 구간으로 끊깁니다. 구간을 넘으면 한 단계 내려가므로,
-            검정고시는 "잘 봤다"가 아니라 <b>"만점 구간에 들어왔는가"</b>가 기준입니다.
-          </p>
+          <p>환산표는 <b>100 / 99~95 / 94~90</b> 구간으로 끊깁니다. 구간을 넘으면 한 단계 내려갑니다.</p>
           <ul>
-            <li>원점수 98~99점과 100점은 인천대에서 2.50등급과 2.18등급으로 갈립니다.</li>
-            <li>제주대는 5점 차이가 20점 차이 — 교과 배점 1,000점에서 작지 않은 폭입니다.</li>
-            <li>한 과목만 낮아도 과목별 점수표형 대학에서는 그 자리에서 손실이 발생합니다.</li>
+            <li>98~99점과 100점: 인천대 2.50 vs 2.18등급</li>
+            <li>제주대는 5점 차이가 20점 차이</li>
+            <li>한 과목만 낮아도 그 자리에서 손실</li>
           </ul>
         </div>
 
         <div class="ged-callout reveal" data-d="1">
           <h4>그래서 재응시가 마지막 카드가 됩니다</h4>
-          <p>
-            검정고시는 응시 횟수 제한이 없고, 합격 후에도 다시 응시해 성적을 만들 수 있습니다.
-            4월(1회) 성적이 만점 구간에 들지 못했다면 <b>8월(2회)</b> 시험이 수시 원서 접수 전 마지막 기회입니다.
-            여러 회차의 성적 가운데 유리한 성적표를 골라 제출하는 구조이므로, 응시 자체가 손해는 아닙니다.
-          </p>
+          <p>합격 후에도 다시 응시할 수 있습니다. 4월 성적이 만점 구간에 들지 못했다면 <b>8월(2회)</b>이 수시 원서 전 마지막 기회입니다.</p>
           <ul>
-            <li>4월 시험 결과를 받은 직후, 8월 재응시 여부는 성적표를 기준으로 판단합니다.</li>
-            <li>과목합격·면제 제도를 활용하면 일부 과목만 다시 볼 수 있습니다.</li>
-            <li>어느 회차 성적표를 인정하는지는 대학마다 다르므로 모집요강 확인이 필요합니다.</li>
+            <li>4월 성적표를 받은 직후 8월 재응시를 판단</li>
+            <li>과목합격·면제로 일부 과목만 재응시</li>
+            <li>어느 회차를 인정하는지는 대학마다 다름</li>
           </ul>
         </div>
       </div>
 
       <p class="ged-src">
-        <b>근거</b> — 교육부 「2028 대학입시제도 개편 확정안」(2023.12.27) · 교육부·한국교육과정평가원 「2028학년도 수능 시험·점수체제」(2025.1.21) ·
-        한국대학교육협의회 「2028학년도 대학입학전형시행계획」(2026.4.29) · 인천대·제주대·강원대 2028학년도 대학입학전형 시행계획 ·
-        국가평생교육진흥원 검정고시지원센터 응시 안내.
+        <b>근거</b> — 교육부 「2028 대입제도 개편 확정안」(2023.12.27) · 한국교육과정평가원 「2028학년도 수능 시험·점수체제」(2025.1.21) · 한국대학교육협의회 「2028학년도 대학입학전형시행계획」(2026.4.29) · 인천대·제주대·강원대 2028 시행계획 · 국가평생교육진흥원 검정고시지원센터 안내.
       </p>
     </div>
   </section>
@@ -1838,7 +1996,7 @@ section[id]{scroll-margin-top:80px;}
             <h4>교과 · 비교내신<span>수시 교과전형</span></h4>
             <dl>
               <div><dt>겨루는 것</dt><dd>검정고시 성적의 <b>대학별 환산 등급·점수</b></dd></div>
-              <div><dt>문턱</dt><dd>일반 성적우수자 계열은 지원 가능, 학교장추천·지역인재는 대부분 불가</dd></div>
+              <div><dt>문턱</dt><dd>일반 성적우수자 계열만 · 학교장추천·지역인재 불가</dd></div>
               <div><dt>열쇠</dt><dd>환산표 3종 계산 + 수능최저 + 수시 6장</dd></div>
             </dl>
           </article>
@@ -1847,7 +2005,7 @@ section[id]{scroll-margin-top:80px;}
             <h4>논술<span>내신을 보지 않는 전형</span></h4>
             <dl>
               <div><dt>규모</dt><dd>2028학년도 <b>46개 대학 12,727명</b></dd></div>
-              <div><dt>문턱</dt><dd>논술 100% 대학이 다수 — 내신 불리함을 한 번에 뒤집습니다</dd></div>
+              <div><dt>문턱</dt><dd>논술 100% 대학 다수 — 내신 불리함을 한 번에</dd></div>
               <div><dt>열쇠</dt><dd>연세대·서울시립대·인하대 최저 신설 → 논술+수능 병행</dd></div>
             </dl>
           </article>
@@ -1886,10 +2044,7 @@ section[id]{scroll-margin-top:80px;}
             <div class="panel-intro">
               <span class="p-kicker">Track I · 학생부교과</span>
               <h3>지원할 수 있는 전형부터<br>골라야 합니다</h3>
-              <p>
-                교과전형은 <b>지원할 수 없는 전형을 먼저 걸러내는 일</b>에서 시작합니다.
-                수시 6장은 '지원 가능 + 환산 유리 + 수능최저 충족' 세 조건으로만 채웁니다.
-              </p>
+              <p><b>지원할 수 없는 전형을 먼저 걸러냅니다.</b> 수시 6장은 '지원 가능 + 환산 유리 + 수능최저 충족' 세 조건으로만 채웁니다.</p>
               <dl class="p-target">
                 <dt>대상</dt>
                 <dd>고졸 검정고시 합격자 · 2027년 4월·8월 합격 예정자</dd>
@@ -1901,10 +2056,10 @@ section[id]{scroll-margin-top:80px;}
 
             <div>
               <ul class="curriculum">
-                <li><span class="c-idx">01</span><div><h4>지원 가능·불가 전형 분류</h4><p>학교장추천인재·지역인재·농어촌 등 고교 요건 전형을 먼저 걸러냅니다. 자퇴 이력이 있으면 학생부 제출이 필수인 대학도 확인합니다.</p></div></li>
-                <li><span class="c-idx">02</span><div><h4>대학별 환산표 3종 계산</h4><p>평균 구간표형·과목별 점수표형·가중치형으로 후보 대학의 등급과 점수를 각각 계산해 같은 성적표를 비교합니다.</p></div></li>
-                <li><span class="c-idx">03</span><div><h4>수능최저 유무·조합 확인</h4><p>최저 미반영 대학으로 안정 카드를, 반영 대학으로 상향 카드를 세웁니다. 등급 합 조건과 필수 응시 영역을 함께 봅니다.</p></div></li>
-                <li><span class="c-idx">04</span><div><h4>수시 6장 배치</h4><p>환산점수를 만점 대비 비율로 바꿔 상향·적정·안정을 배열하고, 전형이 겹치지 않게 원서를 확정합니다.</p></div></li>
+                <li><span class="c-idx">01</span><div><h4>지원 가능·불가 전형 분류</h4><p>학교장추천·지역인재·농어촌 등 고교 요건 전형을 먼저 거릅니다.</p></div></li>
+                <li><span class="c-idx">02</span><div><h4>대학별 환산표 3종 계산</h4><p>같은 성적표를 세 방식으로 각각 계산합니다.</p></div></li>
+                <li><span class="c-idx">03</span><div><h4>수능최저 유무·조합 확인</h4><p>최저 미반영 대학으로 안정 카드를 세웁니다.</p></div></li>
+                <li><span class="c-idx">04</span><div><h4>수시 6장 배치</h4><p>환산점수를 비율로 바꿔 상향·적정·안정을 배열합니다.</p></div></li>
               </ul>
             </div>
 
@@ -1932,11 +2087,7 @@ section[id]{scroll-margin-top:80px;}
             <div class="panel-intro">
               <span class="p-kicker">Track II · 논술전형</span>
               <h3>내신을 보지 않는 전형이<br>가장 직접적인 루트입니다</h3>
-              <p>
-                2028학년도에는 <b>46개 대학</b>이 논술로 <b>12,727명</b>을 뽑습니다. 상당수가 논술 100%로 선발해
-                검정고시 출신의 내신 불리함을 한 번에 뒤집을 수 있지만, 2028학년도부터 <b>연세대·서울시립대·인하대</b>가
-                수능최저를 새로 적용·확대해 논술과 수능을 함께 봐야 합니다.
-              </p>
+              <p>2028학년도에는 <b>46개 대학</b>이 논술로 <b>12,727명</b>을 뽑습니다. 논술 100% 대학이 많지만, 연세대·서울시립대·인하대는 수능최저를 새로 적용합니다.</p>
               <dl class="p-target">
                 <dt>대상</dt>
                 <dd>내신 환산이 불리한 검정고시 합격자 · 논술 실전을 처음 준비하는 학생</dd>
@@ -1948,10 +2099,10 @@ section[id]{scroll-margin-top:80px;}
 
             <div>
               <ul class="curriculum">
-                <li><span class="c-idx">01</span><div><h4>유형 확인 — 약술·서술·수리·통합</h4><p>가톨릭대는 서술형에서 약술형으로, 건국대는 인문·자연 구분을 통합형으로 바꿉니다. 유형이 바뀌면 준비 방식도 바뀝니다.</p></div></li>
-                <li><span class="c-idx">02</span><div><h4>기출·채점기준 분석</h4><p>대학별 문항 구조와 배점, 감점 기준을 먼저 읽고 답안의 뼈대를 정합니다.</p></div></li>
-                <li><span class="c-idx">03</span><div><h4>답안 구조화 — 요구·근거·결론</h4><p>제시문 요약에 그치지 않고, 요구사항에 맞춘 논증과 결론을 시간 안에 쓰는 훈련을 합니다.</p></div></li>
-                <li><span class="c-idx">04</span><div><h4>실전 시간 배분·첨삭</h4><p>시험 시간 안에 문항별로 배분하는 계획을 세우고, 첨삭으로 감점 요인을 줄입니다.</p></div></li>
+                <li><span class="c-idx">01</span><div><h4>유형 확인 — 약술·서술·수리·통합</h4><p>가톨릭대는 약술형, 건국대는 통합형으로 바뀝니다.</p></div></li>
+                <li><span class="c-idx">02</span><div><h4>기출·채점기준 분석</h4><p>문항 구조·배점·감점 기준을 먼저 읽습니다.</p></div></li>
+                <li><span class="c-idx">03</span><div><h4>답안 구조화 — 요구·근거·결론</h4><p>요구사항에 맞춘 논증과 결론을 시간 안에 씁니다.</p></div></li>
+                <li><span class="c-idx">04</span><div><h4>실전 시간 배분·첨삭</h4><p>문항별 시간 배분과 첨삭으로 감점을 줄입니다.</p></div></li>
               </ul>
             </div>
 
@@ -2001,10 +2152,7 @@ section[id]{scroll-margin-top:80px;}
                 </tbody>
               </table>
             </div>
-            <p class="matrix-note">
-              ※ 2028학년도 입학전형 시행계획(2026.4.29 공표) 기준이며, 모집인원·고사 유형·수능최저는 최종 수시 모집요강에서 바뀔 수 있습니다.
-              중앙대 '재학생 논술'처럼 지원자격 자체가 국내고 재학생으로 제한된 전형은 검정고시 출신자가 지원할 수 없습니다.
-            </p>
+            <p class="matrix-note">※ 2028학년도 시행계획(2026.4.29 공표) 기준. 모집인원·수능최저는 최종 모집요강에서 바뀔 수 있습니다.</p>
           </div>
         </div>
 
@@ -2014,11 +2162,7 @@ section[id]{scroll-margin-top:80px;}
             <div class="panel-intro">
               <span class="p-kicker">Track III · 학생부종합</span>
               <h3>학생부가 없어도<br>낼 서류는 있습니다</h3>
-              <p>
-                학생부가 없어도 낼 서류는 있습니다. 대학은 ① 꿈드림센터의 <b>청소년생활기록부</b>,
-                ② 대학이 정한 <b>학생부 대체서식</b> 가운데 하나를 받습니다.
-                2028학년도 수시를 노린다면 <b>2027년 2월 28일까지 센터 등록</b>, 6월 30일까지 신청서 제출이 필요합니다.
-              </p>
+              <p>① <b>청소년생활기록부</b> ② <b>학생부 대체서식</b> 중 하나로 냅니다. 2028 수시는 <b>2027.2.28 센터 등록</b>이 기준입니다.</p>
               <dl class="p-target">
                 <dt>대상</dt>
                 <dd>학교 밖 청소년 · 자퇴 후 검정고시 합격(예정)자 · 학종으로 진로를 설계하려는 학생</dd>
@@ -2030,10 +2174,10 @@ section[id]{scroll-margin-top:80px;}
 
             <div>
               <ul class="curriculum">
-                <li><span class="c-idx">01</span><div><h4>어떤 서류로 낼지 결정</h4><p>센터 참여 이력이 꾸준하면 청소년생활기록부, 센터 밖 활동이 많으면 대학별 대체서식이 유리합니다.</p></div></li>
-                <li><span class="c-idx">02</span><div><h4>활동 기간·인정 범위 정리</h4><p>대체서식은 '고교 재학에 준하는 기간'이 기준이고, 대학에 따라 합격일로부터 3년 이내로 제한합니다.</p></div></li>
-                <li><span class="c-idx">03</span><div><h4>탐구·활동 설계</h4><p>남은 기간에 만들 수 있는 활동을 대학별 서식의 글자수·증빙 분량에 맞춰 설계합니다.</p></div></li>
-                <li><span class="c-idx">04</span><div><h4>증빙·제출 점검</h4><p>기관 직인, 페이지 번호, 하이라이트까지 — 형식 미비로 감점되는 지점을 원서 전에 정리합니다.</p></div></li>
+                <li><span class="c-idx">01</span><div><h4>어떤 서류로 낼지 결정</h4><p>센터 활동이 꾸준하면 청소년생활기록부, 밖 활동이 많으면 대체서식.</p></div></li>
+                <li><span class="c-idx">02</span><div><h4>활동 기간·인정 범위 정리</h4><p>‘고교 재학에 준하는 기간’ 기준, 대학별 3년 제한.</p></div></li>
+                <li><span class="c-idx">03</span><div><h4>탐구·활동 설계</h4><p>남은 기간 활동을 서식 분량에 맞춰 설계합니다.</p></div></li>
+                <li><span class="c-idx">04</span><div><h4>증빙·제출 점검</h4><p>직인·페이지·하이라이트까지 형식 미비를 잡습니다.</p></div></li>
               </ul>
             </div>
 
@@ -2077,10 +2221,7 @@ section[id]{scroll-margin-top:80px;}
                 </tbody>
               </table>
             </div>
-            <p class="matrix-note">
-              ※ 청소년생활기록부로 지원을 받는 대학은 2025년 기준 15곳(서울과기대·서울대·인천대·충남대·한경국립대·강릉원주대·전북대·경국대,
-              동서대·차의과학대·한림대·부산가톨릭대·단국대·한동대·성공회대)입니다. 제출자만 따로 선발하는 전형이나 정해진 합격 비율은 없습니다.
-            </p>
+            <p class="matrix-note">※ 청소년생활기록부로 지원을 받는 대학은 2025년 기준 15곳입니다. 제출자만 따로 선발하는 전형은 없습니다.</p>
           </div>
         </div>
 
@@ -2090,11 +2231,7 @@ section[id]{scroll-margin-top:80px;}
             <div class="panel-intro">
               <span class="p-kicker">Track IV · 정시</span>
               <h3>수능 하나로 겨루는 자리,<br>검정고시에게 남은 가장 넓은 문</h3>
-              <p>
-                2028학년도 수능은 2027년 11월 18일. 선택과목 없이 국어·수학 공통 범위로 치르고 탐구는 통합사회·통합과학을 모두 봅니다.
-                검정고시 출신자는 수능최저에 내신 조건이 없어 <b>정시가 오히려 유리한 구간</b>이 있습니다.
-                다만 서울대 정시 일반전형처럼 교과역량평가를 붙인 대학은 대체 서식이 필요합니다.
-              </p>
+              <p>2028 수능은 2027년 11월 18일. 선택과목 없이 국·수 공통, 탐구는 통합사회·통합과학 모두입니다. 수능최저에 내신 조건이 없어 <b>정시가 유리한 구간</b>도 있습니다. 교과역량평가 대학은 대체서식이 필요합니다.</p>
               <dl class="p-target">
                 <dt>대상</dt>
                 <dd>수능 중심으로 승부하려는 검정고시 합격자 · 논술·교과와 병행하는 학생</dd>
@@ -2106,10 +2243,10 @@ section[id]{scroll-margin-top:80px;}
 
             <div>
               <ul class="curriculum">
-                <li><span class="c-idx">01</span><div><h4>통합형 수능 체제 적응</h4><p>선택과목이 사라진 국어·수학의 출제 구조와, 통합사회·통합과학 25문항 40분 체제에 맞춰 학습 계획을 다시 짭니다.</p></div></li>
-                <li><span class="c-idx">02</span><div><h4>모의평가로 위치 확인</h4><p>6월·9월·10월 모의평가 성적으로 지원 가능 군을 먼저 계산합니다.</p></div></li>
-                <li><span class="c-idx">03</span><div><h4>가/나/다군 배치</h4><p>같은 대학이라도 군에 따라 경쟁률과 배점이 다릅니다. 수능 성적표가 나온 뒤 3일 안에 결정할 수 있도록 미리 짭니다.</p></div></li>
-                <li><span class="c-idx">04</span><div><h4>교과평가·서류 대응</h4><p>서울대 일반전형(수능 60 + 교과역량평가 40)처럼 학생부를 보는 정시는 대체 서식과 증빙을 준비합니다.</p></div></li>
+                <li><span class="c-idx">01</span><div><h4>통합형 수능 체제 적응</h4><p>선택과목 없는 출제 구조에 맞춰 계획을 다시 짭니다.</p></div></li>
+                <li><span class="c-idx">02</span><div><h4>모의평가로 위치 확인</h4><p>6·9·10월 모의평가로 지원 가능 군을 계산합니다.</p></div></li>
+                <li><span class="c-idx">03</span><div><h4>가/나/다군 배치</h4><p>성적표가 나온 뒤 3일 안에 결정할 수 있게 미리 짭니다.</p></div></li>
+                <li><span class="c-idx">04</span><div><h4>교과평가·서류 대응</h4><p>서울대 일반전형(수능 60+교과 40)은 대체서식 준비.</p></div></li>
               </ul>
             </div>
 
@@ -2152,10 +2289,7 @@ section[id]{scroll-margin-top:80px;}
                 </tbody>
               </table>
             </div>
-            <p class="matrix-note">
-              ※ 2027·2028학년도 기준 사례입니다. 정시에서 학교폭력 조치사항 확인을 위해 고교 재학 이력이 있는 검정고시 출신자에게
-              학생부 제출을 요구하는 대학이 있으므로, 자퇴 이력이 있다면 반드시 모집요강을 확인해야 합니다.
-            </p>
+            <p class="matrix-note">※ 2027·2028학년도 기준 사례. 자퇴 이력이 있으면 학생부 제출 요건을 모집요강에서 확인해야 합니다.</p>
           </div>
         </div>
       </div>
@@ -2172,10 +2306,7 @@ section[id]{scroll-margin-top:80px;}
         </div>
         <div>
           <h2 class="sec-title display" id="timeline-title">검정고시생의 2028 대입,<br>실무 일정은 이렇게 흐릅니다</h2>
-          <p class="sec-lede">
-            검정고시는 1년에 두 번, 4월과 8월에 있습니다. 8월 시험이 수시 원서 전 마지막 회차이고,
-            원서를 내기 전에 나이스에서 전형자료 제공을 신청해야 합니다. 이 순서를 놓치면 점수가 있어도 지원이 막힙니다.
-          </p>
+          <p class="sec-lede">4월·8월 두 번의 시험, 그리고 원서 전 나이스 신청. 이 순서를 놓치면 점수가 있어도 지원이 막힙니다.</p>
         </div>
       </div>
 
@@ -2216,49 +2347,49 @@ section[id]{scroll-margin-top:80px;}
           <div class="when">2027. 2월 초·중순<span>1회 접수</span></div>
           <div>
             <h4>제1회 고졸 검정고시 공고·원서접수</h4>
-            <p>시·도교육청이 2월 초에 시행계획을 공고하고, 2월 중순에 온라인(kged.go.kr)·현장 접수를 받습니다. 응시료는 무료입니다.</p>
+            <p>2월 초 공고, 2월 중순 온라인(kged.go.kr)·현장 접수. 응시료 무료.</p>
           </div>
         </div>
         <div class="ged-tl-row">
           <div class="when">2027. 4월 초·중순<span>1회 시험</span></div>
           <div>
             <h4>제1회 시험 → 5월 중순 합격자 발표</h4>
-            <p>필수 6과목(국어·수학·사회·과학·영어·한국사)과 선택 1과목, 모두 7과목. 전 과목 평균 60점 이상이면 합격이고, 결시 과목이 있으면 불합격입니다.</p>
+            <p>필수 6과목 + 선택 1과목. 전 과목 평균 60점 이상 합격, 결시 과목이 있으면 불합격.</p>
           </div>
         </div>
         <div class="ged-tl-row">
           <div class="when">2027. 6월 중순<span>2회 접수</span></div>
           <div>
             <h4>제2회 원서접수 — 재응시를 결정하는 시점</h4>
-            <p>1회 성적이 만점 구간에 들지 못했다면 여기서 2회 응시를 결정합니다. 과목합격·면제를 활용하면 일부 과목만 다시 볼 수 있습니다.</p>
+            <p>1회가 만점 구간에 못 들면 여기서 2회 응시를 결정합니다.</p>
           </div>
         </div>
         <div class="ged-tl-row">
           <div class="when">2027. 8월 초·중순<span>2회 시험</span></div>
           <div>
             <h4>제2회 시험 → 8월 하순 합격자 발표 <span class="badge-mini">수시 전 마지막</span></h4>
-            <p>수시 원서접수 전 마지막 회차입니다. 이 시험 결과까지 반영해 최종 성적표를 확정합니다.</p>
+            <p>수시 원서 전 마지막 회차. 이 결과로 최종 성적표를 확정합니다.</p>
           </div>
         </div>
         <div class="ged-tl-row">
           <div class="when">2027. 2. 28<span>학종 준비</span></div>
           <div>
             <h4>청소년생활기록부를 쓸 경우, 꿈드림 센터 등록 마감</h4>
-            <p>원서를 내는 해의 2월 28일까지 센터에 등록해야 기록 기간을 확보할 수 있습니다. 신청서는 6월 30일까지 제출합니다.</p>
+            <p>2월 28일까지 센터 등록, 6월 30일까지 신청서 제출.</p>
           </div>
         </div>
         <div class="ged-tl-row">
           <div class="when">2027. 9월 초·중순<span>수시 원서</span></div>
           <div>
             <h4>수시 원서접수 (대학별 일정 상이)</h4>
-            <p>원서접수 시 검정고시 합격 연도·회차와 '제출동의 확인번호'를 입력합니다. 수시용 번호는 정시에 쓸 수 없습니다.</p>
+            <p>합격 연도·회차와 '제출동의 확인번호'를 입력합니다.</p>
           </div>
         </div>
         <div class="ged-tl-row">
           <div class="when">2027. 9~12월<span>온라인 제공</span></div>
           <div>
             <h4>나이스 검정고시 대입전형자료 온라인 제공 신청 (수시)</h4>
-            <p>kged.go.kr → 대입전형자료제출 → 합격 시도교육청 선택 → 자료확인 및 신청 → '제출동의 확인번호' 확인. 2027학년도 기준 수시 신청 기간은 9월 3일~12월 17일이었습니다.</p>
+            <p>kged.go.kr에서 신청 후 '제출동의 확인번호' 확인. 2027학년도 기준 9.3~12.17.</p>
           </div>
         </div>
         <div class="ged-tl-row">
@@ -2272,7 +2403,7 @@ section[id]{scroll-margin-top:80px;}
           <div class="when">2027. 12. 30 ~ 2028. 2. 28<span>정시</span></div>
           <div>
             <h4>정시 원서접수 · 온라인 제공 신청 (정시)</h4>
-            <p>정시는 수시와 별개로 온라인 제공을 다시 신청해야 합니다. 2027학년도 기준 정시 신청 기간은 2026년 12월 30일~2027년 2월 28일이었습니다.</p>
+            <p>수시와 별개로 다시 신청. 2027학년도 기준 2026.12.30~2027.2.28.</p>
           </div>
         </div>
       </div>
@@ -2280,9 +2411,7 @@ section[id]{scroll-margin-top:80px;}
       <div class="flow-note reveal">
         <svg aria-hidden="true"><use href="#i-info"/></svg>
         <p>
-          <b>일정은 2027학년도 운영 기준으로 정리한 구조입니다.</b> 2028학년도 검정고시 시험일과 대입전형자료 온라인 제공 기간은
-          해당 연도 시·도교육청 공고와 대교협 일정으로 확정되므로, 상담 시점에 최신 공고로 다시 확인해 드립니다.
-          대학별 원서접수·서류제출 마감은 각 대학 모집요강을 기준으로 합니다.
+          <b>일정은 2027학년도 운영 기준 구조입니다.</b> 2028학년도 시험일·온라인 제공 기간은 시·도교육청 공고로 확정되므로 상담 시점에 최신 공고로 확인합니다.
         </p>
       </div>
     </div>
@@ -2298,9 +2427,7 @@ section[id]{scroll-margin-top:80px;}
         </div>
         <div>
           <h2 class="sec-title display" id="cur-title">검정고시 전용 4개 트랙,<br>남은 기간에 맞춰 조합합니다</h2>
-          <p class="sec-lede">
-            네 트랙을 모두 준비하는 학생은 없습니다. 성적과 목표 대학에 따라 2개를 고르고, 그 안에서 무엇을 먼저 할지 순서를 정합니다.
-          </p>
+          <p class="sec-lede">네 트랙을 모두 준비하는 학생은 없습니다. 성적과 목표에 따라 2개를 고르고 순서를 정합니다.</p>
         </div>
       </div>
 
@@ -2308,12 +2435,11 @@ section[id]{scroll-margin-top:80px;}
         <article class="r28-card">
           <span class="tag">Track 01 · 교과</span>
           <h3>비교내신 계산과<br>지원 가능 대학 확정</h3>
-          <p class="lead">성적증명서를 대학별 환산표에 넣어 후보 대학의 등급·점수를 계산하고, 지원 가능한 전형만 남깁니다.</p>
+          <p class="lead">성적증명서를 환산표에 넣어 지원 가능한 전형만 남깁니다.</p>
           <ul>
-            <li>대학별 환산표 3종 계산 · 비교표 작성</li>
-            <li>지원 제한 전형(학교장추천·지역인재·농어촌) 분류</li>
+            <li>대학별 환산표 3종 계산</li>
+            <li>지원 제한 전형 분류</li>
             <li>수시 6장 상향·적정·안정 배치</li>
-            <li>수능최저 충족 시나리오 점검</li>
           </ul>
           <p class="cur-meta">1회 100분 · 진단 리포트 제공</p>
         </article>
@@ -2321,11 +2447,10 @@ section[id]{scroll-margin-top:80px;}
         <article class="r28-card">
           <span class="tag">Track 02 · 논술</span>
           <h3>논술 100% 대학을 겨냥한<br>실전 첨삭</h3>
-          <p class="lead">유형(약술·서술·수리·통합)을 먼저 맞추고, 대학별 기출과 채점기준으로 답안 구조를 만듭니다.</p>
+          <p class="lead">유형을 먼저 맞추고 기출·채점기준으로 답안 구조를 만듭니다.</p>
           <ul>
             <li>대학별 고사 유형·배점 분석</li>
-            <li>요구사항 중심 답안 구조 훈련</li>
-            <li>주 2~3회 첨삭 · 감점 요인 제거</li>
+            <li>주 2~3회 첨삭</li>
             <li>수능최저 병행 계획</li>
           </ul>
           <p class="cur-meta">자료집 제공 · 대학별 예상문제</p>
@@ -2334,12 +2459,11 @@ section[id]{scroll-margin-top:80px;}
         <article class="r28-card">
           <span class="tag">Track 03 · 학종</span>
           <h3>청소년생활기록부·대체서식<br>설계와 증빙 정리</h3>
-          <p class="lead">어떤 서류로 낼지 정하고, 남은 기간에 만들 활동을 대학별 서식 분량에 맞춰 설계합니다.</p>
+          <p class="lead">어떤 서류로 낼지 정하고, 활동을 서식 분량에 맞춰 설계합니다.</p>
           <ul>
-            <li>센터 등록·신청 일정 관리</li>
-            <li>활동 기간·인증 범위 체크</li>
-            <li>대학별 글자수·증빙 쪽수 대응</li>
-            <li>탐구보고서·활동 기록 정리</li>
+            <li>센터 등록·신청 일정</li>
+            <li>활동 기간·인정 범위</li>
+            <li>글자수·증빙 쪽수 대응</li>
           </ul>
           <p class="cur-meta">활동 설계 리포트 · 서식 점검</p>
         </article>
@@ -2347,12 +2471,11 @@ section[id]{scroll-margin-top:80px;}
         <article class="r28-card">
           <span class="tag">Track 04 · 정시</span>
           <h3>통합형 수능과<br>가/나/다군 배치</h3>
-          <p class="lead">선택과목이 사라진 수능에 맞춰 학습 계획을 다시 세우고, 모의평가로 지원 군을 계산합니다.</p>
+          <p class="lead">통합형 수능에 맞춰 계획을 다시 세우고 지원 군을 계산합니다.</p>
           <ul>
             <li>통합사회·통합과학 학습 계획</li>
-            <li>모의평가 기준 지원 가능 대학 산출</li>
-            <li>가/나/다군 배치 시나리오 3안</li>
-            <li>교과평가·대체서식 대응</li>
+            <li>모의평가 기준 지원 대학</li>
+            <li>가/나/다군 배치 3안</li>
           </ul>
           <p class="cur-meta">수능 전 설계 · 성적 발표 후 확정</p>
         </article>
@@ -2370,10 +2493,7 @@ section[id]{scroll-margin-top:80px;}
         </div>
         <div>
           <h2 class="sec-title display" id="results-title">13개 대학 합격 라인업,<br>그리고 실제 컨설팅 리포트</h2>
-          <p class="sec-lede">
-            상담은 '어디를 쓸까'를 정하는 자리가 아니라, 남은 시간을 어떻게 쓸지를 정하는 자리입니다.
-            SG에듀플러스컨설팅 지도 학생들이 합격한 대학 라인업과, 검정고시 전형을 위해 만든 1:1 리포트를 함께 보여드립니다.
-          </p>
+          <p class="sec-lede">합격 대학 라인업과, 검정고시 전형을 위해 만든 1:1 리포트입니다.</p>
         </div>
       </div>
 
@@ -2382,13 +2502,13 @@ section[id]{scroll-margin-top:80px;}
         <div class="ged-chips">
           <span>중앙대</span><span>건국대</span><span>세종대</span><span>숙명여대</span><span>단국대</span><span>성신여대</span><span>덕성여대</span><span>동덕여대</span><span>한남대</span><span>추계예술대</span><span>전남대</span><span>영남대</span><span>조선대</span>
         </div>
-        <p class="ged-src" style="margin-top:16px">※ SG에듀플러스컨설팅의 진학 지도로 합격한 실제 결과에 포함된 대학입니다. 학생 이름은 가운데 글자를 ○ 처리하며, 합격 자료는 확인되는 대로 추가합니다.</p>
+        <p class="ged-src" style="margin-top:16px">※ 실제 합격 결과에 포함된 대학이며, 이름은 가운데 글자를 ○ 처리합니다.</p>
       </div>
 
       <div class="docs reveal">
         <div class="docs-head">
           <h3>검정고시 전형 자료 <span>Materials</span></h3>
-          <p>학생 한 명의 지원을 위해 만든 1:1 리포트와 대비 자료집입니다. 자료에 적힌 학생 이름은 ○ 처리했습니다.</p>
+          <p>학생 한 명을 위해 만든 1:1 리포트와 자료집입니다.</p>
         </div>
         <div class="docs-grid">
           <figure class="doc">
@@ -2448,7 +2568,7 @@ section[id]{scroll-margin-top:80px;}
       <div class="cases-grid">
         <article class="case reveal" data-d="1">
           <div class="case-top"><span class="case-tag">Conversion First</span><span class="case-sample">환산 먼저</span></div>
-          <p class="case-txt">"몇 점이면 어디"라고 말하지 않습니다. 지원 대학의 환산표에 성적표를 직접 넣어 등급과 점수를 계산한 뒤 이야기합니다.</p>
+          <p class="case-txt">"몇 점이면 어디"라고 말하지 않습니다. 환산표에 성적표를 직접 넣어 계산한 뒤 이야기합니다.</p>
           <div class="case-meta">
             <div class="dest">대학별 환산표 계산</div>
             <div class="who">상담 전 사전 분석</div>
@@ -2457,7 +2577,7 @@ section[id]{scroll-margin-top:80px;}
 
         <article class="case reveal" data-d="2">
           <div class="case-top"><span class="case-tag">Route Design</span><span class="case-sample">경로 설계</span></div>
-          <p class="case-txt">교과·논술·학종·정시 가운데 검정고시 출신자가 실제로 문을 열 수 있는 전형을 고르고, 남은 기간의 순서를 정합니다.</p>
+          <p class="case-txt">실제로 문을 열 수 있는 전형을 고르고, 남은 기간의 순서를 정합니다.</p>
           <div class="case-meta">
             <div class="dest">전형 선택 → 일정 → 준비 과제</div>
             <div class="who">대표 컨설턴트 직접 진행</div>
@@ -2466,7 +2586,7 @@ section[id]{scroll-margin-top:80px;}
 
         <article class="case reveal" data-d="3">
           <div class="case-top"><span class="case-tag">Documented</span><span class="case-sample">문서로</span></div>
-          <p class="case-txt">진단 결과와 원서 배치, 서류 마감을 리포트로 남깁니다. 원서접수 전날 서류를 처음 확인하는 일이 없도록 합니다.</p>
+          <p class="case-txt">진단·배치·마감을 리포트로 남깁니다. 원서 전날 처음 확인하는 일은 없습니다.</p>
           <div class="case-meta">
             <div class="dest">진단 리포트 · 원서 배치표</div>
             <div class="who">상담 후 문서 제공</div>
@@ -2476,10 +2596,8 @@ section[id]{scroll-margin-top:80px;}
 
       <div class="cost-note reveal">
         <span class="lbl">Reasonable Cost · 비용 원칙</span>
-        <b>고액 패키지가 아니라, 거품을 뺀 업계 최저 수준의 합리적인 비용.</b>
-        수백만 원대 패키지를 먼저 제안하는 대형 학원·컨설팅사와 달리, 검정고시 성적표 환산부터 지원 전형 선택·원서 배치까지 대표 컨설턴트가 직접 진행합니다.
-        중간 영업·중개 단계가 없으므로 불필요한 비용 거품이 빠지고, 학생에게 실제로 필요한 범위만 안내드립니다.
-        상담 전 비용 고지 없이 결제를 요구하지 않습니다.
+        <b>고액 패키지가 아니라, 거품을 뺀 합리적인 비용.</b>
+        환산부터 원서 배치까지 대표가 직접 진행하고, 필요한 범위만 안내합니다. 상담 전 비용 고지 없이 결제를 요구하지 않습니다.
       </div>
 
       <div class="reveal" style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap">
@@ -2517,10 +2635,7 @@ section[id]{scroll-margin-top:80px;}
         </div>
         <div>
           <h2 class="sec-title display" id="consult-title">대표 컨설턴트가<br>처음부터 끝까지 맡습니다</h2>
-          <p class="sec-lede">
-            접수부터 진단, 로드맵, 원서 배치, 서류·면접 마무리까지 한 사람이 이어서 봅니다.
-            검정고시 전형은 대학별 환산표와 지원 제한이 얽혀 있어, 중간에 담당이 바뀌면 기준이 흔들립니다.
-          </p>
+          <p class="sec-lede">접수부터 진단·원서 배치·서류 마무리까지 한 사람이 봅니다. 담당이 바뀌면 환산 기준이 흔들립니다.</p>
         </div>
       </div>
 
@@ -2542,10 +2657,8 @@ section[id]{scroll-margin-top:80px;}
             <h3 class="profile-title">점수를 등급으로 바꾸는 표를 읽고,<br>합격 경로를 설계합니다</h3>
             <div class="profile-role">검정고시 전형 · 수시 · 정시 · 예체능 및 상위권 대학 진학 컨설팅 총괄</div>
             <p class="profile-lede">
-              검정고시 전형은 재학생 전형과 규칙이 다릅니다. 같은 점수도 대학마다 다른 등급이 되고, 지원할 수 없는 전형이 따로 있으며,
-              서류도 청소년생활기록부나 대체서식으로 새로 만들어야 합니다.
-              SG에듀플러스컨설팅은 대학이 공개한 환산표와 시행계획을 근거로 학생의 자리를 계산하고,
-              남은 기간에 해야 할 일을 하나의 로드맵으로 정리합니다.
+              같은 점수도 대학마다 다른 등급이 되고, 지원할 수 없는 전형이 따로 있습니다.
+              대학이 공개한 환산표와 시행계획으로 자리를 계산하고, 남은 기간의 로드맵을 정리합니다.
             </p>
             <p class="profile-award">2026 중소기업중앙회장상 · 2025 서울특별시의회 의장 표창 · 2025 연세 경제인의 밤 공로패</p>
 
@@ -2591,9 +2704,8 @@ section[id]{scroll-margin-top:80px;}
 
             <div class="profile-principle">
               <span class="lbl">Responsible Consulting</span>
-              <b>성적표 환산 → 지원 가능 전형 확정 → 로드맵 설계 → 원서 배치·서류 파이널 점검.</b>
-              학생의 현재 위치를 먼저 계산한 뒤 필요한 범위와 비용을 안내하고 컨설팅을 시작합니다.
-              진단 결과와 남은 기간 과제는 리포트로 정리해 드리고, 다음 상담에서는 지난 과제부터 확인합니다.
+              <b>성적표 환산 → 지원 가능 전형 확정 → 로드맵 설계 → 원서 배치·서류 점검.</b>
+              현재 위치를 먼저 계산한 뒤 필요한 범위와 비용을 안내합니다. 진단 결과와 남은 과제는 리포트로 정리합니다.
             </div>
           </div>
         </article>
@@ -2618,47 +2730,47 @@ section[id]{scroll-margin-top:80px;}
       <div class="faq reveal">
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">01</span><span class="q-txt">검정고시 100점이면 내신 몇 등급인가요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>하나의 정답이 없습니다. 2028학년도 시행계획을 보면 인천대는 검정고시 전 과목 평균 100점을 <em>비교내신 2.18등급</em>으로, 제주대는 100점을 1,000점 만점에 960점으로, 강원대는 500점 만점 교과 반영점수 472점으로 환산합니다. 어느 대학도 100점을 1등급으로 인정하지 않습니다. 지원하려는 대학의 환산표로 직접 계산해야 합니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>정답은 없습니다. 인천대는 100점을 <em>비교내신 2.18등급</em>, 제주대는 1,000점 만점에 960점, 강원대는 500점 만점에 472점으로 환산합니다. 100점을 1등급으로 인정하는 대학은 없습니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">02</span><span class="q-txt">검정고시로 학생부교과전형에 지원할 수 있나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>됩니다. 다만 <em>일반 성적우수자 계열</em>에 한합니다. 학교장추천인재·지역인재·농어촌학생처럼 고교 소속이나 소재지를 요건으로 하는 전형은 지원할 수 없습니다. 일부 대학은 농어촌전형에 검정고시 출신자 지원 불가를 명시하고 있고, 국립대 지역인재 선발 비율이 큰 경우 그 몫을 쓸 수 없으므로 일반전형에서 성적으로 겨뤄야 합니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>됩니다. 단 <em>일반 성적우수자 계열</em>만입니다. 학교장추천·지역인재·농어촌처럼 고교 요건 전형은 지원할 수 없습니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">03</span><span class="q-txt">학생부가 없는데 학생부종합전형은 어떻게 지원하나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>대학이 정한 서류로 대체합니다. ① 학교밖청소년지원센터(꿈드림) 사례관리자가 작성하는 <em>청소년생활기록부</em>, ② 대학 양식의 <em>학교생활기록부 대체서식</em> 중 하나를 냅니다. 청소년생활기록부로 지원을 받는 대학은 2025년 기준 15곳입니다. 두 서류 중 어느 쪽이 유리하다고 단정할 수 없고, 활동의 출처에 따라 선택이 갈립니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>① 꿈드림센터의 <em>청소년생활기록부</em>, ② 대학 양식의 <em>학생부 대체서식</em> 중 하나로 냅니다. 청소년생활기록부를 받는 대학은 2025년 기준 15곳입니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">04</span><span class="q-txt">청소년생활기록부는 언제까지 준비해야 하나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>2028학년도 수시를 노린다면 <em>2027년 2월 28일까지 센터 등록</em>, <em>2027년 6월 30일까지 신청서 제출</em>이 필요합니다. 기록할 수 있는 기간은 원서를 내는 해를 기준으로 최대 3년이고, 그해 8월 31일까지의 활동만 들어갑니다. 센터 프로그램은 3회기 이상이거나 총 12시간 이상이어야 기록되며, 봉사활동은 센터가 실시한 것만 인정됩니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>2028 수시를 노린다면 <em>2027년 2월 28일까지 센터 등록</em>, <em>6월 30일까지 신청서 제출</em>입니다. 기록 기간은 최대 3년, 그해 8월 31일까지의 활동만 들어갑니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">05</span><span class="q-txt">2028 통합형 수능은 검정고시생에게 유리한가요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>유불리는 준비 방식에 따라 갈립니다. 국어·수학 선택과목이 폐지되고 탐구는 통합사회·통합과학을 모두 봐야 하므로, 특정 선택과목에 몰아서 준비하던 전략은 통하지 않습니다. 반면 정시는 수능 성적만으로 겨루는 전형이 많아 내신이 없는 검정고시 출신자에게 <em>상대적으로 넓은 문</em>입니다. 다만 서울대 정시 일반전형처럼 교과역량평가 40%를 붙인 대학은 대체 서식이 필요합니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>준비 방식에 따라 갈립니다. 선택과목에 몰아 준비하던 전략은 통하지 않고, 정시는 수능만으로 겨루는 전형이 많아 <em>상대적으로 넓은 문</em>입니다. 교과역량평가 대학은 대체서식이 필요합니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">06</span><span class="q-txt">논술전형에 내신이 반영되나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>대학별로 다릅니다. 2028학년도에는 연세대·고려대·성균관대·경희대·한국외대·서울시립대·건국대·이화여대·세종대·가천대 등이 <em>논술 100%</em>로 선발하고, 한양대(논술 90+출결 10), 인하대·아주대(논술 90+교과 10), 중앙대·서강대(논술 80+교과 10+출결 10)처럼 일부만 교과를 봅니다. 교과 반영 비율이 낮은 대학은 검정고시 환산표의 영향을 거의 받지 않습니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>대학별로 다릅니다. 연세대·고려대·성균관대·경희대·한국외대·서울시립대·건국대·이화여대·세종대·가천대 등이 <em>논술 100%</em>입니다. 교과 반영이 낮은 대학은 환산표 영향이 거의 없습니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">07</span><span class="q-txt">4월과 8월 시험 중 언제까지 점수를 만들 수 있나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>2028학년도 수시 원서는 2027년 9월이므로, <em>2027년 8월 제2회 시험</em>이 마지막 회차입니다. 검정고시는 응시 횟수 제한이 없고 합격 후에도 재응시할 수 있어, 4월 성적이 만점 구간에 들지 못하면 8월에 다시 응시해 유리한 성적표를 만드는 것이 정석입니다. 과목합격·면제를 활용하면 일부 과목만 다시 볼 수 있습니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>2028 수시 원서가 2027년 9월이므로 <em>2027년 8월 2회</em>가 마지막입니다. 응시 횟수 제한이 없어 8월 재응시로 유리한 성적표를 만드는 것이 정석입니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">08</span><span class="q-txt">나이스 온라인 제공 신청은 꼭 해야 하나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>하지 않으면 대학에 자료가 전송되지 않아 <em>직접 방문·우편으로 제출</em>해야 합니다. kged.go.kr에서 대입전형자료제출 → 합격 시도교육청 선택 → 자료확인 및 신청 → 신청 후 받은 <em>'제출동의 확인번호'</em>를 원서접수 때 입력합니다. 수시와 정시는 별개이므로 각각 신청해야 하고, 수시용 번호는 정시에 쓸 수 없습니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>하지 않으면 자료가 전송되지 않아 <em>직접 방문·우편 제출</em>해야 합니다. 신청 후 받은 <em>'제출동의 확인번호'</em>를 원서접수 때 입력합니다. 수시·정시는 각각 신청합니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">09</span><span class="q-txt">고등학교를 다니다 자퇴했다면 학생부도 내야 하나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>네, 국내 고교 재학 이력이 있으면 학생부를 함께 내야 하는 대학이 많습니다. 검정고시 합격증명서(대입전형용)에 최종 재학 고등학교명이 기재된 경우 그 학교 학생부 사본을 요구하기도 합니다. 학교폭력 조치사항 확인을 위해 학생부를 요구하는 경우도 있어, 미제출 시 불이익이나 입학취소 사유가 될 수 있습니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>네, 재학 이력이 있으면 학생부를 함께 내야 하는 대학이 많습니다. 학교폭력 조치 확인을 위해 요구하는 경우도 있어 미제출은 불이익이 될 수 있습니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">10</span><span class="q-txt">비용과 결제는 어떻게 되나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>대형 학원·컨설팅사의 고액 패키지 대신, 대표 컨설턴트가 직접 환산·진단·원서 배치를 진행해 불필요한 영업·중개 거품을 뺀 <em>업계 최저 수준의 합리적인 비용</em>으로 운영합니다. 목표 계열과 상담 범위에 따라 비용이 달라지며, 신청서를 남겨 주시면 <em>필요한 범위와 비용을 먼저 안내드린 뒤</em> 진행 여부를 결정하실 수 있습니다. 상담 전 비용 고지 없이 결제를 요구하지 않습니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>대표가 직접 환산·진단·배치를 진행해 영업·중개 거품을 뺀 <em>합리적인 비용</em>으로 운영합니다. <em>필요한 범위와 비용을 먼저 안내한 뒤</em> 결정하십니다.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span class="q-idx">11</span><span class="q-txt">상담은 어떤 자료를 준비해야 하나요?</span><span class="q-ic" aria-hidden="true"></span></button>
-          <div class="faq-a"><div class="faq-a-inner"><p>검정고시 <em>성적증명서(또는 합격증명서)</em>와 최근 <em>모의평가 성적표</em>가 있으면 바로 진단이 가능합니다. 아직 시험을 보지 않았다면 중학교 내신과 목표 계열만으로도 상담이 됩니다. 신청서에 상황을 적어 주시면 확인 후 순서대로 연락드립니다.</p></div></div>
+          <div class="faq-a"><div class="faq-a-inner"><p><em>성적증명서(또는 합격증명서)</em>와 최근 <em>모의평가 성적표</em>가 있으면 바로 진단됩니다. 없으면 중학교 내신과 목표 계열만으로도 상담됩니다.</p></div></div>
         </div>
       </div>
 
@@ -2672,10 +2784,7 @@ section[id]{scroll-margin-top:80px;}
       <div class="apply-info reveal">
         <span class="kicker">Consultation</span>
         <h2 id="apply-title">1:1 상담 신청</h2>
-        <p>
-          아래 내용을 남겨 주시면 확인 후 순차적으로 연락드립니다.
-          학생 이름과 연락처만 있으면 신청할 수 있고, 성적표는 상담 확정 후 안내드립니다.
-        </p>
+        <p>학생 이름과 연락처만 있으면 신청됩니다. 성적표는 상담 확정 후 안내드립니다.</p>
         <ul class="apply-points">
           <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>접수 후 영업일 기준 1일 이내 연락</span></li>
           <li><svg aria-hidden="true"><use href="#i-user"/></svg><span>학생 단독 상담 / 학부모 동반 상담 가능</span></li>
