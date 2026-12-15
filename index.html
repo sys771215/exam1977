@@ -428,6 +428,34 @@ section[id]{scroll-margin-top:80px;}
 }
 .sub-title span{font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:500;}
 
+/* ---------- 학부모·학생 후기 (숨고 실제 후기) ---------- */
+.reviews{margin-top:clamp(26px,3vw,38px);border:1px solid var(--line-dark);background:rgba(255,255,255,.02);}
+.reviews-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:clamp(20px,2.2vw,28px) clamp(20px,2.6vw,32px);border-bottom:1px solid var(--line-dark);
+}
+.reviews-head h3{
+  font-family:var(--serif);font-size:clamp(19px,2vw,24.5px);font-weight:600;color:#fff;
+  letter-spacing:-.015em;display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;
+}
+.reviews-head h3 span{font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);font-weight:500;}
+.reviews-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.reviews-score .sc{font-family:var(--serif);font-size:clamp(23px,2.3vw,29px);line-height:1;color:#fff;}
+.reviews-score .stars{font-size:14px;letter-spacing:.2em;color:var(--gold);}
+.reviews-score .cnt{font-size:14px;letter-spacing:.02em;color:rgba(255,255,255,.74);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-dark);}
+.review{background:var(--navy-900);padding:clamp(20px,2.2vw,26px);display:flex;flex-direction:column;gap:12px;}
+.review .rtag{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold-light);}
+.review q{
+  display:block;quotes:none;font-family:var(--sans);font-size:15px;line-height:1.86;
+  color:rgba(255,255,255,.9);letter-spacing:-.005em;
+}
+.review .who{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;color:rgba(255,255,255,.7);letter-spacing:.01em;}
+.review .who b{color:rgba(255,255,255,.92);font-weight:600;}
+.reviews-foot{margin:0;padding:13px clamp(20px,2.6vw,32px) 16px;border-top:1px solid var(--line-dark);font-size:14px;line-height:1.78;color:rgba(255,255,255,.66);}
+@media (max-width:900px){.reviews-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){.reviews-grid{grid-template-columns:1fr;}}
+
 /* ---------- 컨설턴트 ---------- */
 .consult-grid{margin-top:clamp(36px,4.4vw,60px);display:grid;gap:clamp(38px,4.6vw,60px);}
 .profile{
@@ -2036,6 +2064,66 @@ section[id]{scroll-margin-top:80px;}
           </div>
         </div>
         <p class="archive-foot">※ 실제 합격 결과이며 이름은 가운데 글자를 ○ 처리했습니다.</p>
+      </div>
+
+      <!-- ============ 학부모·학생 후기 ============ -->
+      <div class="reviews reveal" aria-labelledby="reviews-title">
+        <div class="reviews-head">
+          <h3 id="reviews-title">학부모·학생 후기 <span>Reviews</span></h3>
+          <div class="reviews-score">
+            <span class="sc">5.0</span>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span class="cnt">숨고 후기 15건 · 고용 15회</span>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review">
+            <span class="rtag">상담 3단계 · 학부모</span>
+            <q>사전 부모상담 → 아이·부모 대면 → 체험수업, 3단계로 아이 성향과 학업 수준을 파악해 주시고 수업 진행의 선택권을 아이가 갖게 해 주시는 부분에서 노하우가 느껴졌습니다. 딱 맞는 시기에 멘토 선생님을 만난 게 행운이네요.</q>
+            <div class="who"><b>조○○ 학부모</b> · 약 8개월 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">자기주도 · 학부모</span>
+            <q>첫 상담 때부터 사춘기인 아들의 상황을 깊이 이해해 주시고, 그에 맞춰 맞춤형 수업을 진행해 주셔서 감사합니다. 요즘은 아이가 스스로 하려는 의지를 보이고 있어 부모로서 안심이 됩니다.</q>
+            <div class="who"><b>박○○ 학부모</b> · 약 6개월 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">내신 향상 · 학부모</span>
+            <q>1년 반 정도 수업을 진행하며 수준별로 디테일하게 지도해 주셔서 내신 1등급으로 성적이 향상됐습니다.</q>
+            <div class="who"><b>노○○ 학부모</b> · 약 3년 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">학습 습관 · 학부모</span>
+            <q>공부만이 아니라 아이 성향과 상황까지 고려해 미리 상담해 주시고 수업에 들어가니 아이도 저도 만족합니다. 무엇보다 아이가 스스로 과제를 하니 잔소리가 필요 없어졌어요.</q>
+            <div class="who"><b>김○○ 학부모</b> · 약 1년 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">중등 · 학부모</span>
+            <q>아이의 부족한 점을 잘 파악해 지도해 주시고, 숙제도 스스로 하네요. 습관을 잡고 기초부터 문제해결 능력까지 향상될 것 같아 기대됩니다.</q>
+            <div class="who"><b>s○○ 학부모</b> · 약 2년 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">초등 · 학부모</span>
+            <q>친절하게 설명해 주시며 아이 눈높이에 맞춰 진행해 주시는 게 느껴집니다.</q>
+            <div class="who"><b>김○○ 학부모</b> · 약 1년 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">기초 다지기 · 학생</span>
+            <q>기초가 없었는데 기초부터 이야기로 재밌게 풀어 주시고, 매일 숙제 인증으로 공부하는 습관까지 가지게 됐습니다.</q>
+            <div class="who"><b>김○○ 학생</b> · 약 3년 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">성적 향상 · 학생</span>
+            <q>어려운 수학·과학을 쉽게 잘 설명해 주시고 학생들에게 친절하세요. 선생님 수업 받고 수학·과학 모두 성적이 올랐습니다.</q>
+            <div class="who"><b>최○○ 학생</b> · 약 3년 전</div>
+          </div>
+          <div class="review">
+            <span class="rtag">맞춤 지도 · 학부모</span>
+            <q>아이 성향을 잘 파악해 어떤 식으로 이끌어갈지 정확히 판단하시고, 체계적인 커리큘럼이 믿음직합니다.</q>
+            <div class="who"><b>윤○○ 학부모</b> · 약 2년 전</div>
+          </div>
+        </div>
+        <p class="reviews-foot">※ 숨고(soomgo.com)에 실제 등록된 후기 15건 가운데 9건을 요약해 인용했습니다. 평점 5.0 · 후기 15건 · 고용 15회(2026.12 기준)이며, 후기는 수학·과학 멘토링 수업을 받은 학부모·학생이 남긴 내용입니다. 이름은 가운데 글자를 ○ 처리했습니다.</p>
       </div>
 
       <!-- ============ 실제 컨설팅 자료 ============ -->
